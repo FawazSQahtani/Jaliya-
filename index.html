@@ -86,6 +86,7 @@ header button{flex:none;white-space:nowrap}
  body{padding-bottom:76px}}
 @media(max-width:560px){#postBtn span{display:none}#postBtn{padding:10px 12px}.logo small,#acctBtn{display:none}#langBtn{padding:8px 10px}header .wrap{gap:8px}}
 </style>
+<div class="demo" role="note"><b data-i="demoB">Demo</b> <span data-i="demoT">This is a prototype. All listings, businesses, deals and jobs are made-up samples.</span></div>
 <header>
  <div class="wrap">
   <a class="logo" href="#home"><svg class="mk" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#8E2A2A"/><polygon points="12,24 18,34 24,24 30,34 36,24 42,34 48,24 54,34 60,24 66,34 72,24 78,34 84,24 90,34 96,24 102,34 108,24" fill="#1B1B1B"/><polygon points="12,96 18,86 24,96 30,86 36,96 42,86 48,96 54,86 60,96 66,86 72,96 78,86 84,96 90,86 96,96 102,86 108,96" fill="#1B1B1B"/><polygon points="60,44 76,60 60,76 44,60" fill="#E9DCC4"/><polygon points="60,52 68,60 60,68 52,60" fill="#8E2A2A"/></svg><span data-i="brand">Jaliya</span> <small data-i="brand2">جالية</small></a>
@@ -376,6 +377,7 @@ label{font-size:14px;font-weight:600;color:var(--mute);display:grid;gap:6px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <style>
+.demo{background:#ffe9b8;color:#2a1010;text-align:center;font-size:14px;line-height:1.45;padding:8px 16px}.demo b{background:#2a1010;color:#ffe9b8;border-radius:4px;padding:1px 8px;margin-inline-end:6px}
 /* portal look: solid header, square boxes, one bright button colour */
 :root{--r:12px;--deep:#7a2323;--cta:#e6ab3f;--cta-ink:#2a1010;--bg:light-dark(#f5f3f0,#0f0d0d)}
 button,.pill,#nav,#nav a,select,input,textarea,.search,.city select{border-radius:8px}
@@ -480,6 +482,7 @@ let lang=store.get('lang','en');
 
 // ---- Arabic for the fixed text (English stays in the HTML) ----
 const AR={
+ demoB:'تجريبي',demoT:'هذا نموذج أولي. جميع الإعلانات والجهات والعروض والوظائف أمثلة غير حقيقية.',
  eye:'استكشف',
  s1h:'وصلت للتو؟ أنجز معاملاتك بالترتيب.',s1p:'قائمة من 13 خطوة لأول 90 يوماً، مع الجهة المسؤولة عن كل خطوة.',s1b:'افتح القائمة',s1b2:'افتح القائمة',
  s2h:'ابحث عن سكن، من غرفة إلى فيلا في مجمع.',s2p:'شقق وفلل وغرف مشتركة في الرياض وجدة والخبر.',s2b:'تصفّح العقارات',
