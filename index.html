@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaliya expat platform</title>
+<meta name="claude:search" content="A clickable prototype of an expat portal for Saudi Arabia called Jaliya (جالية), in English and Arabic with a right-to-left layout. The home page has a rotating banner, a wide search, a strip with the Hijri date and next prayer time, category cards over a faint map of Saudi Arabia, stories with a newcomer checklist and newsletter sidebar, events, more listings, community questions and stories by topic. Sections: properties, vehicles, classifieds, services, jobs, deals, news, events, new-arrival paperwork checklist, Q&amp;A and living guides, filtered by city. Solid Sadu-red header and category cards, gold buttons, square-edged boxes and a Sadu weaving logo. Similar in purpose to city expat portals and community classifieds sites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f8f7,#0d0f0e);--card:light-dark(#ffffff,#171a19);--ink:light-dark(#111614,#eef2f0);--mute:light-dark(#66706b,#98a39e);
+--line:light-dark(#eceeed,#262b29);--brand:light-dark(#8e2a2a,#c95a4e);--brand-ink:#fff;--accent:#c9962f;
+--shadow:light-dark(0 1px 2px rgba(16,24,20,.04),0 0 0 1px rgba(255,255,255,.04));--shadow2:light-dark(0 2px 6px rgba(16,24,20,.05),0 0 0 1px rgba(255,255,255,.04)),light-dark(0 12px 32px rgba(16,24,20,.07),0 12px 32px rgba(0,0,0,.4));
+--r:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+:lang(ar) body,:lang(ar) button,:lang(ar) input,:lang(ar) select,:lang(ar) textarea{font-family:"Readex Pro",system-ui,sans-serif}
+:lang(ar) h1,:lang(ar) h2,:lang(ar) h3,:lang(ar) .logo,:lang(ar) .price{letter-spacing:0}
+a{color:var(--brand)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+h1,h2,h3{letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 4px;font-weight:800}
+:lang(ar) h2{line-height:1.3;font-weight:700}
+h3{margin:0 0 4px;font-size:17px;line-height:1.35;font-weight:700}
+.sub{color:var(--mute);margin:0 0 20px}
+.meta{color:var(--mute);font-size:14px}
+.note{font-size:13px;color:var(--mute)}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+select,input,textarea,button{font:inherit;font-size:16px}
+select,input,textarea{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 14px;min-height:46px;width:100%}
+button{min-height:44px;border-radius:999px;border:0;padding:10px 20px;cursor:pointer;background:var(--ink);color:var(--bg);font-weight:600;transition:transform .15s,opacity .15s}
+button:hover{opacity:.9}button:active{transform:scale(.97)}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+button.brand{background:var(--brand);color:var(--brand-ink)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
+.card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--shadow2);transition:transform .2s,box-shadow .2s}
+a.card{display:block;color:inherit;text-decoration:none}a.card:hover{transform:translateY(-2px)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.tag.ver{background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand)}
+.tag.feat{background:color-mix(in srgb,var(--accent) 16%,transparent);color:light-dark(#c2410c,#ff9a76)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:18px;scrollbar-width:none}
+.chip{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);padding:8px 16px;min-height:40px;font-weight:500;white-space:nowrap;flex:none}
+.chip.on{background:var(--ink);color:var(--bg);box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.list{display:grid;gap:14px}
+.band{padding-block:clamp(32px,5vw,64px)}
+.view{display:none}.view.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:68px}
+@media(min-width:1240px){header .wrap{max-width:1400px;padding-inline:20px}}@media(min-width:1240px) and (max-width:1340px){header .logo small{display:none}}
+header button{flex:none;white-space:nowrap}
+.weave{height:8px;background:var(--brand) conic-gradient(from 135deg at 50% 0,#e9dcc4 90deg,transparent 0) 0 0/14px 7px repeat-x}
+#acctBtn{width:44px;padding:0;display:grid;place-items:center;flex:none}
+#navMore{background:none;color:var(--mute);padding:8px 11px;min-height:0;font-weight:600;font-size:14px}#navMore.on,#navMore:hover{color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.03em}
+.logo .mk{width:36px;height:36px;flex:none;display:block}
+.logo small{font:500 15px "Readex Pro",sans-serif;color:var(--mute)}
+:lang(ar) .logo small{font-family:"Plus Jakarta Sans",sans-serif}
+#nav{display:flex;gap:2px;margin-inline:auto;background:color-mix(in srgb,var(--ink) 5%,transparent);padding:4px;border-radius:999px}
+#nav a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
+#nav a:hover{color:var(--ink)}
+#nav a.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow2)}
+.city{position:relative;display:flex;align-items:center;flex:none}
+.city .ico{position:absolute;inset-inline-start:12px;width:18px;height:18px;color:var(--mute);pointer-events:none}
+.city select{width:auto;border-radius:999px;padding-block:8px;padding-inline:36px 14px;min-height:42px;font-weight:600;font-size:15px;box-shadow:var(--shadow)}
+#langBtn{padding:8px 14px;min-height:42px;font-size:15px}
+#langBtn:lang(ar){font-family:"Readex Pro",sans-serif}
+#postBtn{display:flex;align-items:center;gap:6px;padding:10px 18px}
+#postBtn .ico{width:18px;height:18px}
+#tabbar{display:none}
+@media(max-width:1239px){#nav{display:none}.city{margin-inline-start:auto}
+ #tabbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ #tabbar a,#tabbar button{flex:1;display:grid;justify-items:center;gap:2px;padding:6px 0;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600;background:none;border-radius:12px;min-height:52px}
+ #tabbar .on{color:var(--brand)}
+ body{padding-bottom:76px}}
+@media(max-width:560px){#postBtn span{display:none}#postBtn{padding:10px 12px}.logo small,#acctBtn{display:none}#langBtn{padding:8px 10px}header .wrap{gap:8px}}
+</style>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#home"><svg class="mk" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#8E2A2A"/><polygon points="12,24 18,34 24,24 30,34 36,24 42,34 48,24 54,34 60,24 66,34 72,24 78,34 84,24 90,34 96,24 102,34 108,24" fill="#1B1B1B"/><polygon points="12,96 18,86 24,96 30,86 36,96 42,86 48,96 54,86 60,96 66,86 72,96 78,86 84,96 90,86 96,96 102,86 108,96" fill="#1B1B1B"/><polygon points="60,44 76,60 60,76 44,60" fill="#E9DCC4"/><polygon points="60,52 68,60 60,68 52,60" fill="#8E2A2A"/></svg><span data-i="brand">Jaliya</span> <small data-i="brand2">جالية</small></a>
+  <nav id="nav" aria-label="Sections"></nav>
+  <label class="city"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="city" aria-label="City"><option value="All cities" data-i="allCities">All cities</option><option value="Riyadh" data-i="Riyadh">Riyadh</option><option value="Jeddah" data-i="Jeddah">Jeddah</option><option value="Khobar" data-i="Khobar">Khobar</option></select></label>
+  <button id="langBtn" class="ghost" lang="ar">عربي</button>
+  <button id="postBtn" class="brand" aria-label="Post ad"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i="post">Post ad</span></button>
+  <button id="acctBtn" class="ghost" data-soon="acct" aria-label="Account"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+ </div>
+ <div class="weave" aria-hidden="true"></div>
+</header>
+<nav id="tabbar" aria-label="Sections"></nav>
+
+<main>
+<!-- HOME -->
+<style>
+.promo{position:relative;margin-top:20px;border-radius:24px;overflow:hidden;display:grid;box-shadow:var(--shadow2)}
+.slide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;min-height:clamp(270px,27vw,340px);padding:36px clamp(22px,5vw,64px) 60px;background:var(--sb);color:var(--sc);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.slide.on{opacity:1;visibility:visible}
+.slide .t{font-size:clamp(26px,3.8vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+:lang(ar) .slide .t{line-height:1.35;letter-spacing:0;font-weight:700}
+.slide p{margin:0 0 20px;font-size:17px;max-width:34em}
+.slide a{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:999px;background:var(--sc);color:var(--sb);font-weight:700;text-decoration:none}
+.slide svg{width:100%;max-height:230px}
+.pdots{position:absolute;bottom:10px;inset-inline:0;display:flex;justify-content:center;gap:2px;z-index:2}
+.pdots button{background:none;padding:0;width:32px;min-height:32px;display:grid;place-items:center;color:var(--dc,#fff)}
+.pdots button i{width:9px;height:9px;border-radius:9px;background:currentColor;opacity:.5;transition:width .2s}
+.pdots button[aria-current=true] i{width:22px;opacity:1}.pdots .ico{width:16px;height:16px}
+.find{padding-block:26px 22px}
+.find h1{font-size:clamp(22px,2.6vw,30px);margin:0 0 14px;line-height:1.25;font-weight:800}
+.find .search{max-width:none}.find .search button{min-width:clamp(96px,18vw,220px);min-height:50px}
+.strip{background:var(--card);border-block:1px solid var(--line)}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px 28px;flex-wrap:wrap;padding-block:12px}
+.strip .it{display:flex;gap:10px;align-items:center;line-height:1.3}.strip .it .ico{color:var(--brand)}.strip b{display:block}
+.strip .fol{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.strip .fol button{background:none;color:var(--brand);padding:8px 10px;font-size:14px}
+.pic{position:relative;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--c) 15%,var(--card));color:var(--c)}
+.pic::after{content:"";position:absolute;inset:auto 0 0;height:14px;background:conic-gradient(from 135deg at 50% 0,color-mix(in srgb,var(--c) 55%,transparent) 90deg,transparent 0) 0 0/28px 14px repeat-x}
+.pic .ico{width:56px;height:56px;stroke-width:1.2}
+.newsgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+.lead{display:block;border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:var(--shadow2)}
+.lead .pic{height:clamp(170px,22vw,270px)}.lead .pic .ico{width:104px;height:104px}.lead .b{padding:20px 22px}.lead h3{font-size:clamp(20px,2.2vw,26px);margin:8px 0 6px}
+.n3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.nc{text-decoration:none;color:var(--ink);display:block}.nc .pic{height:120px;border-radius:16px;margin-bottom:10px}.nc h3{margin-top:6px}.nc:hover h3,.lead:hover h3{color:var(--brand)}
+.side{display:grid;gap:18px}.side ul{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}.side li{display:flex;gap:10px;align-items:start;font-weight:600;font-size:15px}.side li .ico{width:18px;height:18px;margin-top:3px;color:var(--mute)}
+.nl{display:grid;gap:10px;align-content:start}
+.hrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(78vw,270px),1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;margin:-4px;scrollbar-width:thin}
+.hrow>*{scroll-snap-align:start}
+.ec{padding:0;overflow:hidden}.ec .pic{height:140px}.ec .b{padding:16px 18px}
+.more5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.more5 button{border-radius:var(--r);padding:0 10px 18px;min-height:150px;background:light-dark(#2a1816,#2a1816);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:12px;font-size:16px}
+.more5 .ico{width:44px;height:44px;stroke-width:1.3;color:#e9c98a}
+.center{text-align:center}.pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.topics h3{padding-bottom:8px;border-bottom:3px solid var(--brand)}.topics a{display:block;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 0;border-bottom:1px solid var(--line)}.topics a:hover{color:var(--brand)}
+.deal{display:flex;flex-direction:column}.deal .off{font-size:34px;font-weight:800;color:var(--brand);line-height:1.1;letter-spacing:-.03em}.deal .row{margin-top:auto}
+@media(max-width:900px){.newsgrid{grid-template-columns:minmax(0,1fr)}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.more5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.slide{grid-template-columns:minmax(0,1fr);align-content:start;min-height:320px}.slide svg.art{display:none}.n3{grid-template-columns:minmax(0,1fr)}.n3 .nc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}.n3 .nc .pic{height:84px;margin:0}.n3 .pic .ico{width:36px;height:36px}.more5{grid-template-columns:repeat(2,minmax(0,1fr))}.topics{grid-template-columns:minmax(0,1fr)}.find .search .ico{display:none}}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);padding:7px;padding-inline-start:18px;border-radius:999px;box-shadow:var(--shadow2);max-width:560px}
+.search .ico{color:var(--mute)}
+.search input{border:0;background:transparent;box-shadow:none;padding:8px 4px;min-height:44px}
+.search input:focus-visible{outline:0}
+.search:focus-within{box-shadow:var(--shadow2),0 0 0 3px color-mix(in srgb,var(--brand) 35%,transparent)}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.sugg button{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line);padding:6px 14px;min-height:36px;font-size:14px;font-weight:500}
+.sugg button:hover{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow2);transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}
+.tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,var(--card));color:var(--c)}
+.tile b{font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.tband{position:relative;overflow:hidden}
+.tband .wrap{position:relative}
+.tband .head,.tband .tiles{position:relative;z-index:1}
+.ksabg{position:absolute;z-index:0;pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%);height:calc(100% + 140px);width:auto;max-width:none}
+.ksabg .land{fill:color-mix(in srgb,var(--brand) 9%,transparent);stroke:color-mix(in srgb,var(--brand) 32%,transparent);stroke-width:2.5;stroke-linejoin:round}
+.ksabg .dot{fill:color-mix(in srgb,var(--brand) 45%,transparent)}
+.tband .tile{background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.head a{font-weight:600;text-decoration:none;white-space:nowrap}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-home">
+ <div class="wrap"><div class="promo" id="promo" role="group" aria-roledescription="carousel" aria-label="Highlights">
+  <div class="slide on" style="--sb:#1f4a35;--sc:#fff4e2"><div><h2 class="t" data-i="s1h">Just landed? Get your paperwork done in order.</h2><p data-i="s1p">A 13-step checklist for your first 90 days, with who handles each step.</p><a href="#arrival" data-i="s1b">Open the checklist</a></div><svg class="art" viewBox="0 0 320 200" aria-hidden="true"><path d="M20 170L110 60l50 40 50-40 90 110z" fill="#1b1b1b"/><path d="M110 60l50 40-20 70H20z" fill="#e9dcc4"/><path d="M57.600 124h95.500l-3.400 12H47.800z" fill="#8e2a2a"/><path d="M210 60l-50 40 20 70h120z" fill="#d9b26b"/><circle cx="262" cy="40" r="16" fill="#e9dcc4"/><path d="M0 170h320v6H0z" fill="#e9dcc4"/></svg></div>
+  <div class="slide" style="--sb:#f0dfc0;--sc:#4a2114;--dc:#4a2114"><div><h2 class="t" data-i="s2h">Find a home, from a room to a compound villa.</h2><p data-i="s2p">Browse flats, villas and shared rooms in Riyadh, Jeddah and Khobar.</p><a href="#properties" data-i="s2b">See properties</a></div><svg class="art" viewBox="0 0 320 200" aria-hidden="true"><path d="M60 180V80h14V66h14V52h24v14h14v14h48V66h14V52h24v14h14v14h34v100z" fill="#a9552e"/><path d="M92 112l12-18 12 18zM138 112l12-18 12 18zM184 112l12-18 12 18z" fill="#f3e7d3"/><path d="M130 130h40v50h-40z" fill="#1f5a3d"/><path d="M136 138l14 16 14-16zM136 174l14-16 14 16z" fill="#e9b949"/><path d="M30 180h260v6H30z" fill="#6b3219"/></svg></div>
+  <div class="slide" style="--sb:#2a1816;--sc:#f7ecd4"><div><h2 class="t" data-i="s3h">New here? Meet people this month.</h2><p data-i="s3p">Coffee mornings, hikes and language classes open to newcomers.</p><a href="#events" data-i="s3b">See events</a></div><svg class="art" viewBox="0 0 320 200" aria-hidden="true"><path d="M138 50l22-26 22 26-6 26h-32z" fill="#e2bc6e"/><path d="M144 76c-38 18-46 62-28 92h88c18-30 10-74-28-92z" fill="#e2bc6e"/><path d="M118 104C92 92 74 66 58 44c26 14 48 32 66 44z" fill="#e2bc6e"/><path d="M182 58c48 8 56 66 24 92" fill="none" stroke="#e2bc6e" stroke-width="11" stroke-linecap="round"/><path d="M114 168h92l-6 16h-80z" fill="#f4e3bc"/><path d="M240 146h44l-7 38h-30z" fill="#f4e3bc"/></svg></div>
+  <div class="pdots" id="pdots"></div>
+ </div></div>
+
+ <div class="wrap find">
+  <h1 data-i="heroH">Homes, cars, jobs and help for expats in Saudi Arabia</h1>
+  <form class="search" id="sform"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" data-ip="searchPh" placeholder="Search properties, cars, services…" aria-label="Search"><button class="brand" data-i="searchBtn">Search</button></form>
+  <div class="sugg"><span class="meta" data-i="popular">Popular:</span><button type="button" data-s="Iqama" data-i="sg1">Iqama renewal</button><button type="button" data-s="villa" data-i="sg2">Compound villa</button><button type="button" data-s="licence" data-i="sg3">Driving licence</button></div>
+ </div>
+
+ <div class="strip"><div class="wrap">
+  <div class="it"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b id="dGreg"></b><span class="meta" id="dHij"></span></span></div>
+  <div class="fol"><span class="meta" data-i="follow">Follow us on</span><button data-soon="social">Instagram</button><button data-soon="social">X</button><button data-soon="social">TikTok</button><button data-soon="social">WhatsApp</button></div>
+  <div class="it"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b id="prN"></b><span class="meta" id="prT"></span></span></div>
+ </div></div>
+
+ <div class="band tband" style="padding-top:40px;padding-bottom:72px"><div class="wrap">
+  <svg id="ksaSvg" class="ksabg" viewBox="0 0 790 690" aria-hidden="true"></svg>
+  <div class="head"><div><p class="eye"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8.500l3.500 3.500-3.500 3.500L8.500 12z"/></svg><span data-i="eye">Explore</span></p><h2 data-i="needToday">Find what you need</h2><p class="sub" style="margin:0" data-i="sixSec">Listings, services and jobs across the Kingdom.</p></div></div>
+  <div class="tiles" id="tiles"></div>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap newsgrid">
+  <div><div class="head"><h2 data-i="newsHome">Latest stories</h2><a href="#news" data-i="seeAll">See all →</a></div><div id="h-lead"></div><div class="n3" id="h-news"></div></div>
+  <div class="side">
+   <div class="card"><h3 data-i="sideArr">Your arrival checklist</h3><div class="meta" id="h-arrN"></div><div class="bar"><i id="h-arrBar"></i></div><ul id="h-arr"></ul><a href="#arrival" style="font-weight:700" data-i="s1b2">Open the checklist</a></div>
+   <form class="card nl" data-nl><h3 data-i="nlH">Weekly newsletter</h3><p class="meta" style="margin:0" data-i="nlP">New listings, events and rule changes that affect expats.</p><input type="email" required data-ip="email" placeholder="Your email" aria-label="Email"><button class="brand" data-i="nlB">Subscribe</button></form>
+  </div>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2 data-i="coming">Events</h2><a href="#events" data-i="allEv">All events →</a></div><div class="hrow" id="h-events"></div>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2 data-i="fresh">New listings</h2><a href="#market" data-i="browseAll">Browse all →</a></div><div class="hrow" id="h-market"></div>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap center">
+  <h2 style="margin-bottom:18px" data-i="more5H">Explore more listings</h2><div class="more5" id="more5"></div>
+  <h2 style="margin-top:44px" id="otherH"></h2><div class="pills" id="otherL"></div>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2 data-i="topQ">Highlights from the community</h2><a href="#forum" data-i="seeAllQ">See all →</a></div><div class="grid" id="h-forum"></div>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <h2 class="topicsH" style="margin-bottom:18px" data-i="topicsH">Stories by topic</h2><div class="topics" id="h-topics"></div>
+  <p class="note" style="margin-top:28px" data-i="sampleNote">Listings, questions, services, deals, events and jobs on this prototype are sample content. Prayer times are calculated and may differ by a few minutes from the official timetable.</p>
+ </div></div>
+</section>
+
+<!-- SECTION PAGES -->
+<style>
+.ph{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ph .sub{margin:0}
+.thread{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px}
+.vbox{display:grid;justify-items:center;align-content:start;gap:2px}
+.vote{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);padding:0;width:44px;min-height:44px;border-radius:14px;font-size:15px;display:grid;place-items:center}
+.vote[aria-pressed=true]{background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand)}
+.vbox span{font-weight:700;font-size:15px}
+.tlink{background:transparent;color:var(--mute);padding:0;min-height:36px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.tlink .ico{width:18px;height:18px}
+.ans{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.thread.open .ans{display:block}
+.ans p{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ink) 3.5%,transparent)}
+.reply{display:flex;gap:8px}.reply input{border-radius:999px}
+.thumb{height:150px;border-radius:14px;margin:-6px -6px 14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,var(--card));color:var(--c)}
+.thumb .ico{width:56px;height:56px;stroke-width:1.3}
+.price{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.avatar{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:800;font-size:18px;background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c)}
+.stars{color:#f5a400;letter-spacing:1px}
+details.guide{background:var(--card);border-radius:var(--r);padding:4px 22px;box-shadow:var(--shadow2)}
+details.guide summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.guide summary::after{content:"+";font-size:24px;font-weight:400;color:var(--mute)}
+details.guide[open] summary::after{content:"–"}
+.steps{counter-reset:s;list-style:none;padding:0;margin:4px 0 0}
+.steps li{counter-increment:s;position:relative;padding-block:4px 16px;padding-inline:46px 0}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:30px;height:30px;border-radius:10px;background:color-mix(in srgb,#7c3aed 13%,var(--card));color:light-dark(#6d28d9,#c4b5fd);display:grid;place-items:center;font-size:14px;font-weight:800}
+.ev{display:flex;gap:16px;align-items:center}
+.date{width:60px;flex:none;text-align:center;border-radius:16px;padding:8px 4px;line-height:1.1;background:color-mix(in srgb,#e11d48 11%,var(--card));color:light-dark(#be123c,#fb7185);font-size:12px;font-weight:700;text-transform:uppercase}
+.date b{display:block;font-size:24px;letter-spacing:-.02em}
+:lang(ar) .date{line-height:1.35;font-size:11px}
+.ev .body{flex:1}
+.arr-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin-bottom:26px}
+.prog{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow2);padding:18px 22px;min-width:230px}
+.prog b{font-size:30px;font-weight:800;line-height:1}
+.bar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+.phase{margin:28px 0 12px;font-size:20px;display:flex;align-items:center;gap:10px}
+.phase span{font-size:13px;font-weight:600;color:var(--mute)}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.step.done h3{text-decoration:line-through;color:var(--mute)}
+.tick{width:44px;height:44px;padding:0;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--mute)}
+.step.done .tick{background:var(--brand);color:#fff}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.gov{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;text-decoration:none;background:color-mix(in srgb,#0891b2 12%,transparent);color:light-dark(#0e7490,#67e8f9)}
+.findp{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 40%,transparent);padding:6px 14px;min-height:36px;font-size:13px}
+.govgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+@media(max-width:640px){.arr-top{grid-template-columns:minmax(0,1fr)}}
+.empty{padding:40px;text-align:center;color:var(--mute);background:var(--card);border-radius:var(--r)}
+</style>
+<section class="view" id="v-arrival"><div class="band"><div class="wrap" style="max-width:980px">
+ <div class="arr-top">
+  <div><h2 data-i="arrH">Your arrival paperwork, step by step</h2><p class="sub" style="margin:0" data-i="arrSub">Everything a new expat must finalise in the first 90 days, who handles each step, and providers who can do it for you. Tick steps off as you go.</p></div>
+  <div class="prog"><b id="arrN">0</b> <span class="meta" id="arrOf"></span><div class="bar"><i id="arrBar" style="width:0"></i></div></div>
+ </div>
+ <div id="arrSteps"></div>
+ <h2 style="margin-top:44px" data-i="arrProvH">Providers who finalise arrival documents</h2>
+ <p class="sub" data-i="arrProvSub">Medical centres, insurers, PRO agents, translation and attestation offices, relocation firms and visa advisers.</p>
+ <div class="chips" id="acat"></div>
+ <div class="grid" id="arrProv"></div>
+ <h2 style="margin-top:44px" data-i="govH">Official government platforms</h2>
+ <p class="sub" data-i="govSub">Free official channels. Providers above help you use them, but never need your passwords.</p>
+ <div class="govgrid" id="govList"></div>
+ <p class="note" style="margin-top:20px" data-i="arrNote">Steps are a general guide and rules change: confirm on the official platform. Providers listed here are sample content.</p>
+</div></div></section>
+
+<section class="view" id="v-forum"><div class="band"><div class="wrap">
+ <div class="ph"><div><h2 data-i="forumH">Community Q&amp;A</h2><p class="sub" data-i="forumSub">Ask anything about life in the Kingdom. Expats and locals answer.</p></div><button class="brand" id="askBtn" data-i="askBtn">Ask a question</button></div>
+ <div class="chips" id="fcat"></div>
+ <div class="list" id="forumList"></div>
+</div></div></section>
+
+<section class="view" id="v-properties"><div class="band"><div class="wrap">
+ <div class="ph"><div><h2 data-i="propertiesH">Properties</h2><p class="sub" data-i="propertiesSub">Flats, villas and rooms to rent or buy.</p></div><button class="brand" data-newad="Property" data-i="adBtn">Post an ad</button></div>
+ <div class="chips" id="pcat"></div>
+ <div class="grid" id="propertiesList"></div>
+</div></div></section>
+
+<section class="view" id="v-vehicles"><div class="band"><div class="wrap">
+ <div class="ph"><div><h2 data-i="vehiclesH">Vehicles</h2><p class="sub" data-i="vehiclesSub">Used cars from expats and local owners.</p></div><button class="brand" data-newad="Cars" data-i="adBtn">Post an ad</button></div>
+ <div class="chips" id="vcat"></div>
+ <div class="grid" id="vehiclesList"></div>
+</div></div></section>
+
+<section class="view" id="v-deals"><div class="band"><div class="wrap">
+ <div class="ph"><div><h2 data-i="dealsH">Deals</h2><p class="sub" data-i="dealsSub">Offers from shops, gyms and restaurants for Jaliya members.</p></div></div>
+ <div class="chips" id="dcat"></div>
+ <div class="grid" id="dealsList"></div>
+</div></div></section>
+
+<section class="view" id="v-news"><div class="band"><div class="wrap">
+ <div class="ph"><div><h2 data-i="newsH">News and stories</h2><p class="sub" data-i="newsSub">Practical reading for life in the Kingdom.</p></div></div>
+ <div class="chips" id="ncat"></div>
+ <div class="list" id="newsList"></div>
+</div></div></section>
+
+<section class="view" id="v-market"><div class="band"><div class="wrap">
+ <div class="ph"><div><h2 data-i="marketH">Classifieds</h2><p class="sub" data-i="marketSub">Buy and sell with people arriving or leaving.</p></div><button class="brand" data-newad="Furniture" data-i="adBtn">Post an ad</button></div>
+ <div class="chips" id="mcat"></div>
+ <div class="grid" id="marketList"></div>
+</div></div></section>
+
+<section class="view" id="v-services"><div class="band"><div class="wrap">
+ <div class="ph"><div><h2 data-i="servH">Trusted services</h2><p class="sub" data-i="servSub">Businesses checked by our team and reviewed by expats.</p></div></div>
+ <div class="chips" id="scat"></div>
+ <div class="grid" id="servList"></div>
+</div></div></section>
+
+<section class="view" id="v-guides"><div class="band"><div class="wrap" style="max-width:860px">
+ <div class="ph"><div><h2 data-i="guidesH">Living guides</h2><p class="sub" data-i="guidesSub">Plain steps for the paperwork every expat faces. Rules change, so confirm on the official site linked in each guide.</p></div></div>
+ <div class="list" id="guideList"></div>
+</div></div></section>
+
+<section class="view" id="v-events"><div class="band"><div class="wrap" style="max-width:860px">
+ <div class="ph"><div><h2 data-i="eventsH">Events and meetups</h2><p class="sub" data-i="eventsSub">Desert trips, sports, food and newcomer meetups.</p></div></div>
+ <div class="list" id="eventList"></div>
+</div></div></section>
+
+<section class="view" id="v-jobs"><div class="band"><div class="wrap" style="max-width:860px">
+ <div class="ph"><div><h2 data-i="jobsH">Jobs</h2><p class="sub" data-i="jobsSub">Roles open to expats, posted by verified employers.</p></div></div>
+ <div class="chips" id="jcat"></div>
+ <div class="list" id="jobList"></div>
+</div></div></section>
+
+<section class="view" id="v-search"><div class="band"><div class="wrap" style="max-width:860px">
+ <div class="ph"><div><h2 id="sTitle">Search</h2><p class="sub" data-i="searchSub">Results across every section.</p></div></div>
+ <div class="list" id="searchList"></div>
+</div></div></section>
+</main>
+
+<style>
+footer{background:#2a1816;color:#f6ead6;padding-bottom:40px;margin-top:24px}footer .weave{margin-bottom:40px}footer .meta{color:#cdbba9}
+footer .nl{max-width:380px}footer .base{border-top:1px solid #56403a;margin-top:28px;padding-top:18px;display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center}footer .base button{background:none;color:#cdbba9;padding:0;font-weight:500;font-size:14px}
+
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr);gap:24px}
+footer a{color:#cdbba9;text-decoration:none;display:block;padding:4px 0}
+footer a:hover{color:#fff}
+@media(max-width:760px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}footer .cols>:last-child{grid-column:1/-1}}
+footer b{display:block;margin-bottom:6px}
+dialog{border:0;border-radius:24px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink);box-shadow:0 24px 64px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(10,14,12,.45);backdrop-filter:blur(4px)}
+dialog form{padding:24px;display:grid;gap:14px}
+dialog h2{font-size:24px}
+label{font-size:14px;font-weight:600;color:var(--mute);display:grid;gap:6px}
+.menu{display:grid;gap:8px}
+.menu a{display:flex;align-items:center;gap:14px;padding:12px;border-radius:16px;color:var(--ink);text-decoration:none;font-weight:600}
+.menu a:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,10px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<style>
+/* portal look: solid header, square boxes, one bright button colour */
+:root{--r:12px;--deep:#7a2323;--cta:#e6ab3f;--cta-ink:#2a1010;--bg:light-dark(#f5f3f0,#0f0d0d)}
+button,.pill,#nav,#nav a,select,input,textarea,.search,.city select{border-radius:8px}
+button.brand{background:var(--cta);color:var(--cta-ink);font-weight:700}
+.chip{border-radius:8px}.chip.on{background:var(--deep);color:#fff}
+.card,details.guide{box-shadow:0 0 0 1px var(--line),0 1px 3px rgba(40,10,10,.05)}
+.tag,.gov{border-radius:6px}.thumb,.vote,.tick,.avatar,.date{border-radius:8px}
+header{background:var(--deep);border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+header .wrap{min-height:76px}
+header .logo,:lang(ar) header .logo{color:#fff}.logo small{color:#ecc98a}
+.logo .mk{width:42px;height:42px;border-radius:10px;box-shadow:0 0 0 1.5px #e9dcc4}
+#nav{background:none;padding:0;gap:4px}
+#nav a,#navMore{color:#fff;font-size:15px;font-weight:600;padding:8px 9px}
+#nav a:hover,#navMore:hover,#navMore.on{color:#ffd58a}
+#nav a.on{background:none;box-shadow:inset 0 -3px var(--cta);border-radius:0;color:#fff}
+header :focus-visible{outline-color:#ffd58a}
+.city select{background:rgba(255,255,255,.13);color:#fff;border-color:rgba(255,255,255,.25);box-shadow:none}.city select option{color:#111;background:#fff}.city .ico{color:#ecc98a}
+#langBtn,#acctBtn{background:#fff;color:#2a1010;box-shadow:none;border-radius:999px}
+#langBtn{min-width:44px;min-height:44px;padding:8px 12px}
+.promo{margin-top:0;border-radius:0 0 12px 12px}
+.slide a{border-radius:8px}
+.find .search{background:none;box-shadow:none!important;padding:0;gap:16px;position:relative}
+.find .search .ico{position:absolute;inset-inline-start:18px;color:var(--brand);display:block!important}
+.find .search input{background:var(--card);border:1px solid light-dark(#d9d2cb,#3a3231);min-height:62px;padding-inline:52px 16px}
+.find .search input:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 45%,transparent)}
+.find .search button{min-height:62px;min-width:clamp(96px,25%,310px)}
+.find .search button.brand{font-size:17px}
+.sugg button{border-radius:8px}
+.eye{display:flex;align-items:center;gap:8px;color:var(--brand);font-weight:600;margin:0 0 8px}.eye .ico{width:18px;height:18px}
+.head h2,#v-home .topicsH,.ph h2{border-inline-start:7px solid var(--deep);padding-inline-start:14px;font-size:clamp(21px,2.3vw,26px);line-height:1.35}
+.head .sub,.ph .sub{padding-inline-start:21px;margin-top:2px!important}
+.tband .tile{background:var(--deep);color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:12px;padding:18px 18px 14px}
+.tband .tile .meta{color:#f3dcc6}.tband .tile .ic{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.13);color:#ffd58a}.tband .tile .ic .ico{width:32px;height:32px;stroke-width:1.5}
+.tband .tile::after{content:"";width:8px;height:8px;border:solid #fff;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 3px 4px}
+[dir=rtl] .tband .tile::after{transform:rotate(-135deg)}
+.lead{position:relative;background:var(--deep)}
+.lead .pic{height:clamp(300px,31vw,410px);background:var(--c);color:rgba(255,255,255,.9);align-items:start;padding-top:clamp(48px,6vw,84px)}
+.lead .pic::after{display:none}
+.lead .b{position:absolute;inset:auto 0 0;padding:76px 24px 22px;background:linear-gradient(transparent,rgba(20,6,6,.86) 55%);color:#fff}
+.lead .b .meta{color:#eadfd6}.lead .b .tag{background:var(--cta);color:var(--cta-ink)}.lead:hover h3{color:#ffd58a}
+.nc .pic,.n3 .pic{border-radius:10px}.nc .tag{background:none;padding:0;color:var(--brand)}
+.more5 button{border-radius:8px;background:linear-gradient(#8e2a2a,#2a1010);min-height:180px}
+.pills button{border-radius:999px;box-shadow:inset 0 0 0 1px var(--brand);color:var(--brand);font-weight:600}
+footer{background:var(--deep)}footer .meta,footer a,footer .base button{color:#f3dcc6}footer .cols a{text-decoration:underline;text-underline-offset:4px}footer .base{border-color:#a65a52}
+footer .nl input{background:#fff;color:#1b1b1b}
+#topBtn{position:fixed;inset-inline-end:16px;bottom:24px;z-index:15;width:46px;height:46px;padding:0;display:grid;place-items:center;background:var(--deep);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.4);opacity:0;visibility:hidden;transition:opacity .2s}
+#topBtn.on{opacity:1;visibility:visible}
+@media(max-width:1239px){#topBtn{bottom:92px}}
+@media(min-width:861px){#h-forum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){header .wrap{min-height:66px}.logo{gap:8px;font-size:19px}.city select{font-size:16px;padding-inline:30px 4px;max-width:122px}.city .ico{inset-inline-start:8px}.logo .mk{width:36px;height:36px}.find .search{gap:8px}.find .search input,.find .search button{min-height:54px}.find .search input{padding-inline:46px 10px}.find .search .ico{inset-inline-start:14px}}
+</style>
+<button id="topBtn" aria-label="Back to top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<footer><div class="weave" aria-hidden="true"></div><div class="wrap">
+ <div class="cols">
+  <div><b data-i="footExplore">Explore</b><span id="footA"></span></div>
+  <div><b data-i="footOther">Living here</b><span id="footB"></span></div>
+  <div><b id="footLH"></b><span id="footL"></span></div>
+  <form class="nl" data-nl><b style="margin:0" data-i="nlH2">Get the weekly newsletter</b><input type="email" required data-ip="email" placeholder="Your email" aria-label="Email"><button class="brand" data-i="nlB2">Subscribe</button>
+   <p class="meta" style="margin:8px 0 0" data-i="footMeaning">Jaliya (جالية) is the Arabic word for an expat community: your community in Saudi Arabia.</p></form>
+ </div>
+ <div class="base"><button data-soon="page" data-i="l1">Advertising terms</button><button data-soon="page" data-i="l2">Website terms</button><button data-soon="page" data-i="l3">Rules for posting ads</button><button data-soon="page" data-i="l4">Contact us</button><span class="meta" data-i="footAbout">Prototype for discussion.</span></div>
+</div></footer>
+
+<dialog id="askDlg"><form id="askForm" method="dialog">
+ <h2 data-i="askH">Ask the community</h2>
+ <label><span data-i="qLbl">Question</span><input id="askT" required maxlength="140" data-ip="qPh" placeholder="e.g. Which compounds in Riyadh allow pets?"></label>
+ <label><span data-i="topic">Topic</span><select id="askC"></select></label>
+ <label><span data-i="details">Details</span><textarea id="askB" rows="4" maxlength="1000"></textarea></label>
+ <div class="row" style="justify-content:end"><button type="button" class="ghost" data-close data-i="cancel">Cancel</button><button class="brand" data-i="postQ">Post question</button></div>
+</form></dialog>
+
+<dialog id="adDlg"><form id="adForm" method="dialog">
+ <h2 data-i="adH">Post an ad</h2>
+ <label><span data-i="titleLbl">Title</span><input id="adT" required maxlength="80" data-ip="adPh" placeholder="e.g. IKEA sofa, 3 seats"></label>
+ <label><span data-i="catLbl">Category</span><select id="adC"></select></label>
+ <label><span data-i="priceLbl">Price in SAR</span><input id="adP" type="number" min="0" required></label>
+ <label><span data-i="cityLbl">City</span><select id="adCity"><option value="Riyadh" data-i="Riyadh">Riyadh</option><option value="Jeddah" data-i="Jeddah">Jeddah</option><option value="Khobar" data-i="Khobar">Khobar</option></select></label>
+ <div class="row" style="justify-content:end"><button type="button" class="ghost" data-close data-i="cancel">Cancel</button><button class="brand" data-i="publish">Publish ad</button></div>
+ <p class="note" style="margin:0" data-i="adNote">In this prototype, your posts are saved only in this browser.</p>
+</form></dialog>
+
+<dialog id="postDlg"><form method="dialog">
+ <h2 data-i="create">Create</h2>
+ <div class="menu" id="postMenu"></div>
+ <div class="row" style="justify-content:end"><button type="button" class="ghost" data-close data-i="close">Close</button></div>
+</form></dialog>
+
+<dialog id="moreDlg"><form method="dialog">
+ <h2 data-i="more">More</h2>
+ <div class="menu" id="moreMenu"></div>
+ <div class="row" style="justify-content:end"><button type="button" class="ghost" data-close data-i="close">Close</button></div>
+</form></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('hy-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('hy-'+k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('lang','en');
+
+// ---- Arabic for the fixed text (English stays in the HTML) ----
+const AR={
+ eye:'استكشف',
+ s1h:'وصلت للتو؟ أنجز معاملاتك بالترتيب.',s1p:'قائمة من 13 خطوة لأول 90 يوماً، مع الجهة المسؤولة عن كل خطوة.',s1b:'افتح القائمة',s1b2:'افتح القائمة',
+ s2h:'ابحث عن سكن، من غرفة إلى فيلا في مجمع.',s2p:'شقق وفلل وغرف مشتركة في الرياض وجدة والخبر.',s2b:'تصفّح العقارات',
+ s3h:'جديد هنا؟ تعرّف على الناس هذا الشهر.',s3p:'لقاءات قهوة ورحلات مشي ودروس لغة مفتوحة للقادمين الجدد.',s3b:'تصفّح الفعاليات',
+ heroH:'سكن وسيارات ووظائف ومساعدة للمقيمين في السعودية',searchPh:'ابحث عن عقار أو سيارة أو خدمة…',follow:'تابعنا على',
+ needToday:'ابحث عمّا تحتاجه',sixSec:'إعلانات وخدمات ووظائف في أنحاء المملكة.',newsHome:'أحدث المقالات',sideArr:'قائمة وصولك',
+ nlH:'النشرة الأسبوعية',nlH2:'اشترك في النشرة الأسبوعية',nlP:'إعلانات جديدة وفعاليات وتغييرات في الأنظمة تهم المقيمين.',email:'بريدك الإلكتروني',nlB:'اشترك',nlB2:'اشترك',
+ coming:'الفعاليات',fresh:'أحدث الإعلانات',more5H:'تصفّح المزيد',topQ:'أبرز ما في المجتمع',seeAllQ:'عرض الكل ←',topicsH:'مقالات حسب الموضوع',
+ sampleNote:'الإعلانات والأسئلة والخدمات والعروض والفعاليات والوظائف في هذا النموذج أمثلة توضيحية. أوقات الصلاة محسوبة وقد تختلف بضع دقائق عن التوقيت الرسمي.',
+ propertiesH:'العقارات',propertiesSub:'شقق وفلل وغرف للإيجار أو البيع.',vehiclesH:'السيارات',vehiclesSub:'سيارات مستعملة من مقيمين وملاك محليين.',
+ dealsH:'العروض',dealsSub:'عروض من متاجر ونوادٍ ومطاعم لأعضاء جالية.',newsH:'أخبار ومقالات',newsSub:'قراءات عملية عن الحياة في المملكة.',marketH:'الإعلانات المبوبة',
+ footExplore:'تصفّح',footOther:'الحياة هنا',l1:'شروط الإعلان',l2:'شروط الموقع',l3:'قواعد نشر الإعلانات',l4:'اتصل بنا',footAbout:'نموذج أولي للنقاش.',
+ brand:'جالية',brand2:'Jaliya',footMeaning:'جالية: مجتمعك في المملكة العربية السعودية، أياً كان بلدك.',allCities:'كل المدن',Riyadh:'الرياض',Jeddah:'جدة',Khobar:'الخبر',post:'أضف إعلاناً',
+ 
+ arrH:'معاملات وصولك خطوة بخطوة',arrSub:'كل ما يجب أن يُنهيه المقيم الجديد في أول 90 يوماً، ومن يتولى كل خطوة، والجهات التي تنجزها عنك. علّم الخطوات عند إنجازها.',
+ arrProvH:'جهات تُنهي معاملات الوصول',arrProvSub:'مراكز الفحص الطبي، وشركات التأمين، والمعقّبون، ومكاتب الترجمة والتصديق، وشركات الانتقال، ومستشارو التأشيرات.',
+ govH:'المنصات الحكومية الرسمية',govSub:'قنوات رسمية مجانية. الجهات أعلاه تساعدك في استخدامها، لكنها لا تحتاج أبداً إلى كلمات مرورك.',
+ arrNote:'الخطوات دليل عام والأنظمة تتغير، فتأكد من المنصة الرسمية. الجهات المذكورة هنا أمثلة توضيحية.',
+ 
+ 
+ searchBtn:'بحث',popular:'الأكثر بحثاً:',sg1:'تجديد الإقامة',sg2:'فيلا في مجمع',sg3:'رخصة القيادة',
+ 
+ 
+ seeAll:'عرض الكل ←',allEv:'كل الفعاليات ←',browseAll:'تصفّح الكل ←',
+ 
+ forumH:'أسئلة وأجوبة المجتمع',forumSub:'اسأل عن أي شيء يخص الحياة في المملكة، ويجيبك المقيمون والمواطنون.',askBtn:'اطرح سؤالاً',
+ marketSub:'بِع واشترِ من القادمين والمغادرين.',adBtn:'أضف إعلاناً',
+ servH:'خدمات موثوقة',servSub:'جهات تحقق منها فريقنا وقيّمها المقيمون.',
+ guidesH:'أدلة المعيشة',guidesSub:'خطوات واضحة للإجراءات التي يمر بها كل مقيم. الأنظمة تتغير، فتأكد من الموقع الرسمي المرفق بكل دليل.',
+ eventsH:'الفعاليات واللقاءات',eventsSub:'رحلات برية ورياضة وأكل ولقاءات للقادمين الجدد.',
+ jobsH:'الوظائف',jobsSub:'وظائف متاحة للمقيمين تنشرها جهات توظيف موثّقة.',
+ searchSub:'نتائج من جميع الأقسام.',
+ 
+ 
+ 
+ askH:'اسأل المجتمع',qLbl:'السؤال',qPh:'مثلاً: أي المجمعات السكنية في الرياض تسمح بالحيوانات الأليفة؟',topic:'الموضوع',details:'التفاصيل',cancel:'إلغاء',postQ:'انشر السؤال',
+ adH:'أضف إعلاناً',titleLbl:'العنوان',adPh:'مثلاً: كنبة ايكيا 3 مقاعد',catLbl:'الفئة',priceLbl:'السعر بالريال',cityLbl:'المدينة',publish:'انشر الإعلان',
+ adNote:'في هذا النموذج تُحفظ منشوراتك في هذا المتصفح فقط.',create:'إنشاء',close:'إغلاق',more:'المزيد'};
+// ---- text built by the script, in both languages ----
+const D={
+ en:{statQ:'open questions',statA:'ads live',statS:'verified services',ans1:'answer',ansN:'answers',noAns:'No answers yet. Be the first.',writeAns:'Write an answer',reply:'Reply',upvote:'Upvote',
+  featured:'Featured',verified:'✓ Verified',reviews:'reviews',outOf:'out of 5',quote:'Request a quote',going:n=>n+' going',join:'Join',joined:'Going ✓',src:'Official source:',
+  noQCity:'No questions in this city yet.',noEvCity:'No events in this city yet.',noAdCity:'No ads in this city yet.',noQ:'No questions here yet. Ask the first one.',noAds:'No ads match.',noServ:'No services match.',noJobs:'No jobs match.',
+  results:(n,q)=>`${n} results for “${q}”`,nothing:'Nothing found. Try “Iqama”, “sofa” or “Jeddah”.',
+  qPosted:'Question posted',adPub:'Ad published',ansPosted:'Answer posted',quoteSent:n=>`Quote request sent to ${n} (demo)`,price:p=>'SAR '+p,you:'You',
+  arrOf:n=>`of ${n} steps done`,  soon:{Makkah:'Makkah',Madinah:'Madinah',Tabuk:'Tabuk',Abha:'Abha',AlUla:'AlUla',Hail:'Hail',Jazan:'Jazan'},findp:'Find providers',markDone:'Mark as done',
+  ph:{w1:['First week','Days 1–7'],m1:['First month','Days 8–30'],d90:['By day 90','Days 31–90']},
+  kind:{properties:'Property',vehicles:'Vehicle',deals:'Deal',news:'Story',arrival:'Arrival step',forum:'Q&A',market:'Classified',services:'Service',guides:'Guide',events:'Event',jobs:'Job'},lang:'عربي',langCode:'ar',more:'More',
+  blurb:{properties:'Rent or buy',vehicles:'Cars and more',deals:'Member offers',news:'Stories and tips',arrival:'First 90 days checklist',forum:'Ask and answer',market:'Buy and sell',services:'Verified providers',guides:'Iqama, Absher, Ejar',events:'Meet people',jobs:'Open roles'},
+  soonT:{acct:'Sign-in comes with the full version',social:'Social accounts are not set up yet',page:'This page is not written yet'},nlOk:'Demo only: your email was not sent or saved',next:'Next prayer',pr:['Fajr','Dhuhr','Asr','Maghrib','Isha'],
+  otherH:'تصفّح بالعربية',until:d=>'Until '+d,code:'Show code',codeT:c=>'Code: '+c+' (demo)',slide:n=>'Slide '+n,pause:'Pause',play:'Play',min:n=>n+' min read',
+  nav:{home:'Home',properties:'Properties',vehicles:'Vehicles',deals:'Deals',news:'News',arrival:'New arrivals',forum:'Q&A',market:'Classifieds',services:'Services',guides:'Guides',events:'Events',jobs:'Jobs'},
+  tab:{home:'Home',properties:'Homes',market:'Classifieds',jobs:'Jobs'},
+  postMenu:[['Post an ad','Homes, cars and household items'],['Ask a question','Get answers from expats']]},
+ ar:{statQ:'سؤال مفتوح',statA:'إعلان نشط',statS:'خدمة موثّقة',ans1:'إجابة',ansN:'إجابات',noAns:'لا توجد إجابات بعد. كن أول من يجيب.',writeAns:'اكتب إجابتك',reply:'ردّ',upvote:'تصويت',
+  featured:'مميّز',verified:'✓ موثّق',reviews:'تقييم',outOf:'من 5',quote:'اطلب عرض سعر',going:n=>n+' سيحضرون',join:'انضم',joined:'مشارك ✓',src:'المصدر الرسمي:',
+  noQCity:'لا توجد أسئلة في هذه المدينة بعد.',noEvCity:'لا توجد فعاليات في هذه المدينة بعد.',noAdCity:'لا توجد إعلانات في هذه المدينة بعد.',noQ:'لا توجد أسئلة هنا بعد. اطرح أول سؤال.',noAds:'لا توجد إعلانات مطابقة.',noServ:'لا توجد خدمات مطابقة.',noJobs:'لا توجد وظائف مطابقة.',
+  results:(n,q)=>`${n} نتيجة عن «${q}»`,nothing:'لم نجد شيئاً. جرّب «إقامة» أو «كنبة» أو «جدة».',
+  qPosted:'تم نشر السؤال',adPub:'تم نشر الإعلان',ansPosted:'تم نشر الإجابة',quoteSent:n=>`تم إرسال طلب عرض السعر إلى ${n} (تجريبي)`,price:p=>p+' ر.س',you:'أنت',
+  arrOf:n=>`من ${n} خطوة منجزة`,  soon:{Makkah:'مكة المكرمة',Madinah:'المدينة المنورة',Tabuk:'تبوك',Abha:'أبها',AlUla:'العلا',Hail:'حائل',Jazan:'جازان'},findp:'ابحث عن جهة',markDone:'علّم كمنجزة',
+  ph:{w1:['الأسبوع الأول','الأيام 1–7'],m1:['الشهر الأول','الأيام 8–30'],d90:['قبل اليوم 90','الأيام 31–90']},
+  kind:{properties:'عقار',vehicles:'سيارة',deals:'عرض',news:'مقال',arrival:'خطوة وصول',forum:'سؤال',market:'إعلان',services:'خدمة',guides:'دليل',events:'فعالية',jobs:'وظيفة'},lang:'English',langCode:'en',more:'المزيد',
+  blurb:{properties:'إيجار وبيع',vehicles:'سيارات وأكثر',deals:'عروض للأعضاء',news:'مقالات ونصائح',arrival:'قائمة أول 90 يوماً',forum:'اسأل وأجب',market:'بِع واشترِ',services:'مزوّدون موثّقون',guides:'الإقامة، أبشر، إيجار',events:'تعرّف على الناس',jobs:'وظائف متاحة'},
+  soonT:{acct:'تسجيل الدخول سيتوفر في النسخة الكاملة',social:'لم تُنشأ حسابات التواصل بعد',page:'لم تُكتب هذه الصفحة بعد'},nlOk:'للعرض فقط: لم يُرسل بريدك ولم يُحفظ',next:'الصلاة القادمة',pr:['الفجر','الظهر','العصر','المغرب','العشاء'],
+  otherH:'Browse in English',until:d=>'حتى '+d,code:'أظهر الرمز',codeT:c=>'الرمز: '+c+' (تجريبي)',slide:n=>'الشريحة '+n,pause:'إيقاف',play:'تشغيل',min:n=>n+' دقائق قراءة',
+  nav:{home:'الرئيسية',properties:'عقارات',vehicles:'سيارات',deals:'عروض',news:'أخبار',arrival:'القادمون الجدد',forum:'أسئلة وأجوبة',market:'إعلانات مبوبة',services:'الخدمات',guides:'الأدلة',events:'الفعاليات',jobs:'الوظائف'},
+  tab:{home:'الرئيسية',properties:'عقارات',market:'إعلانات',jobs:'وظائف'},
+  postMenu:[['أضف إعلاناً','سكن وسيارات وأغراض منزلية'],['اطرح سؤالاً','احصل على إجابات من المقيمين']]}};
+const T=()=>D[lang];
+const CAT_AR={All:'الكل',Apartments:'شقق',Villas:'فلل',Rooms:'غرف',SUV:'دفع رباعي',Sedan:'سيدان',Food:'مطاعم',Fitness:'لياقة',Shopping:'تسوّق',Travel:'سفر',Living:'الحياة هنا',Safety:'السلامة',Business:'الأعمال','Residency & visas':'الإقامة والتأشيرات',Housing:'السكن',Schools:'المدارس',Driving:'القيادة',Banking:'البنوك',Lifestyle:'أسلوب الحياة',
+ Furniture:'أثاث',Cars:'سيارات',Electronics:'إلكترونيات',Property:'عقارات',Kids:'أطفال',
+ Movers:'نقل العفش','Real estate':'عقار',Clinics:'عيادات','Car services':'خدمات السيارات','Legal & visas':'قانونية وتأشيرات',
+ Relocation:'خدمات الانتقال','Medical centres':'مراكز الفحص الطبي',Insurance:'التأمين','PRO services':'خدمات التعقيب','Translation & attestation':'الترجمة والتصديق',
+ Engineering:'هندسة',Healthcare:'رعاية صحية',Education:'تعليم',Finance:'مالية',Hospitality:'ضيافة'};
+const C=k=>lang==='ar'?(CAT_AR[k]||k):k;
+const CITY=c=>lang==='ar'?(AR[c]||c):c;
+const L=(x,f)=>lang==='ar'&&x.ar&&x.ar[f]!=null?x.ar[f]:x[f];
+const UNIT={'/ month':'/ شهرياً','/ year':'/ سنوياً'};
+const ago=s=>{if(lang!=='ar')return s;if(s==='just now')return 'الآن';const m=/^(\d+)([hd])$/.exec(s);if(!m)return s;const n=+m[1];
+ return m[2]==='h'?(n===1?'منذ ساعة':n===2?'منذ ساعتين':`منذ ${n} ساعات`):(n===1?'منذ يوم':n===2?'منذ يومين':`منذ ${n} أيام`)};
+const who=s=>s==='You'?T().you:s;
+
+const SECTIONS=['properties','vehicles','market','services','jobs','deals','news','events'];
+const EXTRA=['arrival','forum','guides'];
+const TILES=['properties','vehicles','market','services','jobs','deals'];
+const TABS=['home','properties','market','jobs'];
+const MOREM=['vehicles','services','deals','news','events',...EXTRA];
+const P={
+ properties:'<path d="M3 21h18M5 21V5l8-2v18M13 9h6v12"/><path d="M8 8h2M8 12h2M8 16h2M16 13h.01M16 17h.01"/>',
+ vehicles:'<path d="M4 16v-3l2-5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5v3z"/><path d="M4 13h16"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
+ deals:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/><path d="M10 15l5-3"/>',
+ news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1"/><path d="M7 9h7M7 12h7M7 15h4"/>',
+ todo:'<rect x="4" y="4" width="16" height="16" rx="4"/>',
+ pause:'<path d="M9 6v12M15 6v12"/>',play:'<path d="M8 5l11 7-11 7z"/>',
+ school:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/>',truck:'<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/>',
+ dune:'<circle cx="17" cy="7" r="3"/><path d="M2 19c5 0 6-8 10-8s5 8 10 8zM2 19h20"/>',cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 5h-2M8 3v2M12 3v2"/>',
+ home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+ forum:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
+ market:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+ services:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ guides:'<path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M8 7h7M8 11h5"/>',
+ events:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ jobs:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+ more:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
+ reply:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+ up:'<path d="M6 15l6-6 6 6"/>',
+ arrival:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
+ check:'<path d="M5 12l5 5 9-10"/>'};
+const ico=(k,cls='ico')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
+const COL={properties:'#0a7a52',vehicles:'#2563eb',deals:'#be185d',news:'#8a5a00',arrival:'#0891b2',forum:'#0a7a52',market:'#ea580c',services:'#2563eb',guides:'#7c3aed',events:'#e11d48',jobs:'#b45309'};
+
+// ---- sample data (English, with Arabic in .ar) ----
+const FCATS=['All','Residency & visas','Housing','Schools','Driving','Banking','Lifestyle'];
+const SEED_THREADS=[
+ {id:1,t:'How long does Iqama renewal take once my employer pays?',c:'Residency & visas',city:'Riyadh',by:'Priya S.',ago:'2h',votes:14,body:'My company says it is paid. When does Absher show the new expiry?',
+  ar:{t:'كم يستغرق تجديد الإقامة بعد أن تدفع الشركة الرسوم؟',by:'بريا س.',body:'شركتي تقول إنها دفعت. متى يظهر تاريخ الانتهاء الجديد في أبشر؟'},
+  ans:[{by:'Omar K.',v:9,t:'Usually same day or next day once the employer completes it in Muqeem. Check the expiry in Absher under residency services.',ar:{by:'عمر ك.',t:'عادةً في نفس اليوم أو اليوم التالي بعد أن تُكمل الشركة التجديد في منصة مقيم. تحقق من تاريخ الانتهاء في أبشر ضمن خدمات الإقامة.'}},
+       {by:'Daniel R.',v:3,t:'Mine took 2 days. Make sure your medical insurance is valid first, renewal is blocked without it.',ar:{by:'دانيال ر.',t:'أخذت معي يومين. تأكد أولاً أن تأمينك الطبي ساري، فالتجديد لا يتم بدونه.'}}]},
+ {id:2,t:'Best compounds in North Riyadh for families with kids?',c:'Housing',city:'Riyadh',by:'Emma W.',ago:'5h',votes:22,body:'Budget around SAR 180k a year, need a school bus route.',
+  ar:{t:'أفضل المجمعات السكنية في شمال الرياض للعائلات مع أطفال؟',by:'إيما و.',body:'الميزانية حوالي 180 ألف ريال سنوياً، وأحتاج أن يمر باص المدرسة.'},
+  ans:[{by:'Faisal A.',v:7,t:'Look around Al Nakheel and Hittin, several compounds run buses to the international schools there.',ar:{by:'فيصل أ.',t:'ابحثي في حي النخيل وحطين، فيهما مجمعات توفر باصات للمدارس العالمية القريبة.'}}]},
+ {id:3,t:'Can I convert my Philippine driving licence directly?',c:'Driving',city:'Jeddah',by:'Mark D.',ago:'1d',votes:8,body:'Or do I need the full driving school course?',
+  ar:{t:'هل أستطيع تحويل رخصة القيادة الفلبينية مباشرة؟',by:'مارك د.',body:'أم أحتاج إلى دورة مدرسة القيادة كاملة؟'},
+  ans:[{by:'Hana M.',v:5,t:'Depends on the current list of countries. Book through Absher and the driving school assesses you, often a short test instead of the full course.',ar:{by:'هناء م.',t:'يعتمد على قائمة الدول الحالية. احجز عبر أبشر وستقيّمك مدرسة القيادة، وغالباً يكون اختباراً قصيراً بدل الدورة الكاملة.'}}]},
+ {id:4,t:'Which bank lets you open an account fully online with an Iqama?',c:'Banking',city:'Khobar',by:'Ahmed N.',ago:'2d',votes:11,body:'I just got my Iqama last week.',
+  ar:{t:'أي بنك يتيح فتح حساب أونلاين بالكامل بالإقامة؟',by:'أحمد ن.',body:'استلمت إقامتي الأسبوع الماضي.'},ans:[]},
+ {id:5,t:'Weekend trips under 3 hours from Riyadh?',c:'Lifestyle',city:'Riyadh',by:'Lucy P.',ago:'3d',votes:31,body:'Want something with hiking.',
+  ar:{t:'رحلات نهاية الأسبوع على بعد أقل من 3 ساعات من الرياض؟',by:'لوسي ب.',body:'أبحث عن مكان فيه مسارات للمشي.'},
+  ans:[{by:'Saad Q.',v:12,t:'Edge of the World for sunset, and the Red Sand dunes for a short trip. Go with a group and a 4x4.',ar:{by:'سعد ق.',t:'حافة العالم وقت الغروب، والكثبان الحمراء لرحلة قصيرة. اذهبي مع مجموعة وسيارة دفع رباعي.'}}]},
+ {id:6,t:'British curriculum schools in Jeddah with spaces in January?',c:'Schools',city:'Jeddah',by:'Tom H.',ago:'4d',votes:6,body:'Year 4 and Year 7.',
+  ar:{t:'مدارس منهج بريطاني في جدة فيها مقاعد شاغرة في يناير؟',by:'توم هـ.',body:'للصف الرابع والصف السابع.'},ans:[]}];
+// keep what this browser already saved, while the sample items gain their Arabic
+const seedT=id=>SEED_THREADS.find(s=>s.id===id);
+const savedT=store.get('threads',null);
+let threads=savedT?savedT.map(x=>seedT(x.id)?{...seedT(x.id),ans:[...seedT(x.id).ans,...(x.ans||[]).filter(a=>a.by==='You')]}:x):SEED_THREADS;
+
+const MCATS=['All','Furniture','Electronics','Kids'],PCATS=['All','Apartments','Villas','Rooms'],VCATS=['All','SUV','Sedan'],DCATS=['All','Food','Fitness','Shopping','Travel'];
+const ADCATS=['Property','Cars','Furniture','Electronics','Kids'];
+const adView=a=>a.c==='Property'?'properties':a.c==='Cars'?'vehicles':'market';
+const SEED_ADS=[
+ {id:1,t:'Toyota Land Cruiser 2019, 92,000 km',c:'Cars',k:'SUV',p:168000,city:'Riyadh',ago:'1h',feat:1,ar:{t:'تويوتا لاندكروزر 2019، ‏92,000 كم'}},
+ {id:2,t:'IKEA 3-seat sofa, grey, leaving KSA',c:'Furniture',p:900,city:'Riyadh',ago:'3h',ar:{t:'كنبة ايكيا 3 مقاعد، رمادية، مغادر نهائي'}},
+ {id:3,t:'Studio apartment, Al Rawdah, furnished',c:'Property',k:'Apartments',p:3200,city:'Jeddah',ago:'5h',feat:1,unit:'/ month',ar:{t:'شقة استوديو مفروشة، حي الروضة'}},
+ {id:4,t:'MacBook Air M3, 16 GB, with box',c:'Electronics',p:3900,city:'Khobar',ago:'8h',ar:{t:'ماك بوك إير M3، ‏16 جيجا، مع الكرتون'}},
+ {id:5,t:'Baby stroller and car seat set',c:'Kids',p:450,city:'Riyadh',ago:'1d',ar:{t:'عربة أطفال مع كرسي سيارة'}},
+ {id:6,t:'Hyundai Tucson 2021, single owner',c:'Cars',k:'SUV',p:72000,city:'Jeddah',ago:'1d',ar:{t:'هيونداي توسان 2021، مالك واحد'}},
+ {id:7,t:'Dining table with 6 chairs',c:'Furniture',p:1200,city:'Khobar',ago:'2d',ar:{t:'طاولة طعام مع 6 كراسي'}},
+ {id:8,t:'3-bedroom villa in compound, Hittin',c:'Property',k:'Villas',p:165000,city:'Riyadh',ago:'2d',unit:'/ year',ar:{t:'فيلا 3 غرف نوم في مجمع سكني، حطين'}},
+ {id:9,t:'2-bedroom flat near the Corniche',c:'Property',k:'Apartments',p:52000,city:'Khobar',ago:'6h',unit:'/ year',ar:{t:'شقة غرفتين قرب الكورنيش'}},
+ {id:10,t:'Room in shared flat, Al Olaya, bills included',c:'Property',k:'Rooms',p:1900,city:'Riyadh',ago:'9h',unit:'/ month',ar:{t:'غرفة في شقة مشتركة، العليا، شامل الفواتير'}},
+ {id:11,t:'4-bedroom villa for sale, Obhur',c:'Property',k:'Villas',p:1950000,city:'Jeddah',ago:'3d',ar:{t:'فيلا 4 غرف نوم للبيع، أبحر'}},
+ {id:12,t:'Toyota Camry 2020, full service history',c:'Cars',k:'Sedan',p:69000,city:'Riyadh',ago:'4h',ar:{t:'تويوتا كامري 2020، سجل صيانة كامل'}},
+ {id:13,t:'Honda Accord 2018, 110,000 km',c:'Cars',k:'Sedan',p:54000,city:'Khobar',ago:'2d',ar:{t:'هوندا أكورد 2018، ‏110,000 كم'}}];
+const deals=[
+ {t:'Set lunch for two',co:'Bab Najd Kitchen',c:'Food',off:'25%',d:'2027-01-31',code:'JALIYA25',city:'Riyadh',ar:{t:'وجبة غداء لشخصين',co:'مطبخ باب نجد'}},
+ {t:'First month of membership',co:'Rimal Fitness Club',c:'Fitness',off:'50%',d:'2027-01-20',code:'FIRST50',city:'Riyadh',ar:{t:'اشتراك الشهر الأول',co:'نادي رمال الرياضي'}},
+ {t:'Furniture starter set for new homes',co:'Dar Home Store',c:'Shopping',off:'15%',d:'2027-02-10',code:'NEWHOME',city:'Jeddah',ar:{t:'طقم أثاث أساسي للبيوت الجديدة',co:'متجر دار للمنزل'}},
+ {t:'Weekend diving trip',co:'Marjan Dive Centre',c:'Travel',off:'20%',d:'2027-02-28',code:'REEF20',city:'Jeddah',ar:{t:'رحلة غوص نهاية الأسبوع',co:'مركز مرجان للغوص'}},
+ {t:'Family dinner platter',co:'Sharq Grill House',c:'Food',off:'30%',d:'2027-01-25',code:'FAMILY30',city:'Khobar',ar:{t:'طبق عشاء عائلي',co:'مشاوي الشرق'}},
+ {t:'Desert camp overnight stay',co:'Nufud Camps',c:'Travel',off:'10%',d:'2027-02-15',code:'CAMP10',city:'Riyadh',ar:{t:'إقامة ليلة في مخيم صحراوي',co:'مخيمات النفود'}}];
+const NCATS=['All','Living','Education','Safety','Business'];
+const news=[
+ {t:'Your first weekend in Riyadh: a slow two-day plan',c:'Living',i:'cup',m:3,b:'Keep Friday light: many shops open only after midday prayers. Walk the old mud-brick lanes of Diriyah in the late afternoon, then stay for dinner. On Saturday, visit a museum in the morning and a park or souq after sunset.',ar:{t:'أول عطلة نهاية أسبوع في الرياض: خطة هادئة ليومين',b:'اجعل يوم الجمعة خفيفاً، فكثير من المحلات تفتح بعد صلاة الجمعة. تمشّ في أزقة الدرعية الطينية عصراً ثم ابقَ للعشاء. ويوم السبت زر متحفاً في الصباح وحديقة أو سوقاً بعد المغرب.'}},
+ {t:'School tours: nine questions worth asking',c:'Education',i:'school',m:4,b:'Ask about class size, teacher turnover, waiting lists and total yearly cost with bus, books and uniform. Ask how the school supports children who arrive mid-year, and speak to one parent before you pay a deposit.',ar:{t:'زيارة المدارس: تسعة أسئلة تستحق أن تُطرح',b:'اسأل عن عدد الطلاب في الصف وتغيّر المعلمين وقوائم الانتظار والتكلفة السنوية الكاملة مع الباص والكتب والزي. واسأل كيف تدعم المدرسة الطفل الذي ينضم منتصف العام، وتحدث مع أحد أولياء الأمور قبل دفع العربون.'}},
+ {t:'Going to the desert? Pack and plan like a local',c:'Safety',i:'dune',m:3,b:'Go with at least two cars, tell someone your route, and carry more water than you think you need. Lower tyre pressure for sand, bring a pump and a tow rope, and stay out of valleys when rain is forecast.',ar:{t:'ذاهب إلى البر؟ جهّز نفسك كأهل البلد',b:'اذهب بسيارتين على الأقل، وأخبر أحداً بمسارك، واحمل ماءً أكثر مما تتوقع. خفّف ضغط الإطارات للرمل، وأحضر منفاخاً وحبل سحب، وابتعد عن الأودية عند توقع المطر.'}},
+ {t:'Buying a used car: checks before you pay',c:'Living',i:'vehicles',m:4,b:'See the car in daylight, ask for service records and get an independent inspection. Check for unpaid fines and valid periodic inspection, and transfer ownership through the official channel before handing over the full amount.',ar:{t:'شراء سيارة مستعملة: ما تتحقق منه قبل الدفع',b:'عاين السيارة في ضوء النهار واطلب سجل الصيانة وافحصها لدى جهة مستقلة. تحقق من المخالفات والفحص الدوري، وانقل الملكية عبر القناة الرسمية قبل تسليم المبلغ كاملاً.'}},
+ {t:'Thinking of starting a business? Five things to settle first',c:'Business',i:'jobs',m:5,b:'Work out which licence your activity needs, whether your residency allows it, who will own shares, how you will bank, and what a year of costs looks like. Speak to a licensed adviser before you sign a lease.',ar:{t:'تفكر في بدء مشروع؟ خمسة أمور احسمها أولاً',b:'حدّد الترخيص الذي يحتاجه نشاطك، وهل تسمح إقامتك بذلك، ومن سيملك الحصص، وكيف ستفتح الحساب البنكي، وكم تبلغ تكاليف سنة كاملة. واستشر جهة مرخّصة قبل توقيع أي عقد إيجار.'}},
+ {t:'Learning Arabic: phrases that open doors',c:'Education',i:'forum',m:2,b:'Start with greetings, numbers and polite requests. Say "as-salamu alaykum" when you enter, "shukran" often and "lau samaht" before asking for something. People will slow down and help.',ar:{t:'تعلّم العربية: عبارات تفتح لك الأبواب',b:'ابدأ بالتحيات والأرقام وعبارات الطلب المهذبة، مثل «السلام عليكم» و«شكراً» و«لو سمحت». سيتمهّل الناس في الحديث ويساعدونك.'}},
+ {t:'Spotting rental scams before you send money',c:'Safety',i:'properties',m:3,b:'Never pay before you have seen the home and the contract. Ask for the broker licence, insist on an Ejar contract, and be wary of prices far below the area or an owner who is always abroad.',ar:{t:'اكتشف احتيال الإيجار قبل أن تحوّل المال',b:'لا تدفع قبل معاينة السكن والعقد. اطلب رخصة الوسيط، وتمسّك بعقد عبر إيجار، واحذر من سعر أقل بكثير من المنطقة أو من مالك مسافر دائماً.'}},
+ {t:'Networking as a newcomer: where to begin',c:'Business',i:'events',m:3,b:'Join one professional group and one hobby group rather than ten chats. Go to the same event twice, follow up within a day, and offer help before you ask for it.',ar:{t:'بناء العلاقات المهنية للقادم الجديد: من أين تبدأ',b:'انضم إلى مجموعة مهنية واحدة ومجموعة هواية واحدة بدلاً من عشر محادثات. احضر الفعالية نفسها مرتين، وتابع خلال يوم، واعرض المساعدة قبل أن تطلبها.'}}];
+const savedA=store.get('ads',null);
+let ads=[...(savedA||[]).filter(x=>!SEED_ADS.some(s=>s.id===x.id)),...SEED_ADS];
+
+const SCATS=['All','Relocation','Medical centres','Insurance','PRO services','Translation & attestation','Legal & visas','Movers','Real estate','Clinics','Schools','Car services'];
+const services=[
+ {n:'Najd Movers',c:'Movers',city:'Riyadh',r:4.8,rev:212,ver:1,feat:1,d:'Door-to-door moves, packing and storage. Arabic, English and Urdu spoken.',ar:{n:'نجد لنقل العفش',d:'نقل من الباب إلى الباب مع التغليف والتخزين. نتحدث العربية والإنجليزية والأردية.'}},
+ {n:'Red Sea Homes',c:'Real estate',city:'Jeddah',r:4.6,rev:98,ver:1,d:'Licensed broker for flats and compounds, Ejar contracts handled.',ar:{n:'منازل البحر الأحمر',d:'وسيط عقاري مرخّص للشقق والمجمعات السكنية، ونتولى عقود إيجار.'}},
+ {n:'Gulf Family Clinic',c:'Clinics',city:'Khobar',r:4.7,rev:340,ver:1,d:'GP, paediatrics and dental. Accepts most expat insurance plans.',ar:{n:'عيادة الخليج للعائلة',d:'طب عام وأطفال وأسنان. نقبل معظم برامج تأمين المقيمين.'}},
+ {n:'Oasis Learning Centre',c:'Schools',city:'Riyadh',r:4.5,rev:61,ver:0,d:'After-school tutoring and Arabic classes for children and adults.',ar:{n:'مركز الواحة التعليمي',d:'دروس تقوية بعد المدرسة ودروس لغة عربية للأطفال والكبار.'}},
+ {n:'Desert Auto Care',c:'Car services',city:'Riyadh',r:4.4,rev:154,ver:1,d:'Servicing, Fahas inspection prep and tyre changes. Pick-up available.',ar:{n:'الصحراء لخدمة السيارات',d:'صيانة وتجهيز للفحص الدوري وتغيير الإطارات، مع خدمة استلام السيارة.'}},
+ {n:'Safar Relocation Partners',c:'Relocation',city:'Riyadh',r:4.8,rev:143,ver:1,feat:1,d:'Airport pick-up, temporary housing, Iqama follow-up, bank and SIM set-up, and school search.',ar:{n:'سفر لخدمات الانتقال',d:'استقبال في المطار، وسكن مؤقت، ومتابعة الإقامة، وفتح الحساب البنكي والشريحة، والبحث عن مدارس.'}},
+ {n:'Coastline Relocation',c:'Relocation',city:'Jeddah',r:4.6,rev:88,ver:1,d:'Arrival packages for families: housing, Ejar contract, schools and paperwork.',ar:{n:'الساحل لخدمات الانتقال',d:'باقات وصول للعائلات: السكن وعقد إيجار والمدارس والمعاملات.'}},
+ {n:'Noor Medical Check Centre',c:'Medical centres',city:'Riyadh',r:4.5,rev:402,ver:1,d:'Approved medical exams for Iqama. Walk-in, results in 24–48 hours.',ar:{n:'مركز نور للفحص الطبي',d:'فحوصات طبية معتمدة للإقامة، دون موعد، والنتائج خلال 24–48 ساعة.'}},
+ {n:'Wafa Medical Centre',c:'Medical centres',city:'Khobar',r:4.6,rev:188,ver:1,d:'Iqama and pre-employment medicals, with English and Hindi-speaking staff.',ar:{n:'مركز وفاء الطبي',d:'فحوصات الإقامة وما قبل التوظيف، مع طاقم يتحدث الإنجليزية والهندية.'}},
+ {n:'Amanah Insurance Brokers',c:'Insurance',city:'Riyadh',r:4.4,rev:57,ver:1,d:'Compares health plans for employers and families, and checks cover is registered with the Council of Health Insurance.',ar:{n:'أمانة لوساطة التأمين',d:'تقارن برامج التأمين الصحي للمنشآت والعائلات، وتتحقق من تسجيل التغطية لدى مجلس الضمان الصحي.'}},
+ {n:'Mutaba PRO Services',c:'PRO services',city:'Riyadh',r:4.7,rev:219,ver:1,feat:1,d:'Licensed PRO agent (mu\'aqqib) for Iqama issue, work permits, exit and re-entry visas, and Qiwa transactions.',ar:{n:'متابعة لخدمات التعقيب',d:'معقّب مرخّص لإصدار الإقامة ورخص العمل وتأشيرات الخروج والعودة ومعاملات قوى.'}},
+ {n:'Wasl Business Services',c:'PRO services',city:'Jeddah',r:4.5,rev:96,ver:1,d:'Government paperwork for small companies and their staff, in Arabic, English and Urdu.',ar:{n:'وصل لخدمات الأعمال',d:'معاملات حكومية للمنشآت الصغيرة وموظفيها، بالعربية والإنجليزية والأردية.'}},
+ {n:'Bayan Certified Translation',c:'Translation & attestation',city:'Riyadh',r:4.8,rev:310,ver:1,d:'Certified Arabic translation of degrees, licences and family certificates for government offices.',ar:{n:'بيان للترجمة المعتمدة',d:'ترجمة عربية معتمدة للشهادات والرخص ووثائق الأسرة للجهات الحكومية.'}},
+ {n:'Sanad Attestation Services',c:'Translation & attestation',city:'Khobar',r:4.6,rev:74,ver:0,d:'Collects your documents and tracks their attestation with embassies and the Ministry of Foreign Affairs.',ar:{n:'سند لخدمات التصديق',d:'تستلم مستنداتك وتتابع تصديقها لدى السفارات ووزارة الخارجية.'}},
+ {n:'Clear Path Advisory',c:'Legal & visas',city:'Jeddah',r:4.9,rev:77,ver:1,feat:1,d:'Family visa paperwork, document attestation and translation.',ar:{n:'المسار الواضح للاستشارات',d:'إجراءات تأشيرة العائلة وتصديق المستندات والترجمة.'}}];
+const guides=[
+ {t:'Renewing your Iqama',link:['absher.sa','https://www.absher.sa'],
+  s:['Make sure your health insurance is valid. Renewal will not go through without it.','Your employer pays the renewal and work permit fees and renews the Iqama through Muqeem.','Check the new expiry date in Absher under residency services.','The digital Iqama in the Absher app counts as valid ID. Print a new card only if you need one.'],
+  ar:{t:'تجديد الإقامة',s:['تأكد أن تأمينك الصحي ساري، فالتجديد لا يتم بدونه.','يدفع صاحب العمل رسوم التجديد ورخصة العمل، ويجدد الإقامة عبر منصة مقيم.','تحقق من تاريخ الانتهاء الجديد في أبشر ضمن خدمات الإقامة.','الإقامة الرقمية في تطبيق أبشر هوية معتمدة، ولا تحتاج إلى طباعة بطاقة جديدة إلا عند الحاجة.']}},
+ {t:'Getting a Saudi driving licence',link:['absher.sa','https://www.absher.sa'],
+  s:['Register in Absher and confirm your Iqama is valid.','Do the medical check and eye test at an approved clinic.','Book a driving school appointment through Absher. Bring your home licence and a translation if it is not in English or Arabic.','Depending on your country, you take a short assessment or the full course, then the road test.','Pay the licence fee and collect the licence, or use the digital one in the app.'],
+  ar:{t:'الحصول على رخصة قيادة سعودية',s:['سجّل في أبشر وتأكد أن إقامتك سارية.','أجرِ الفحص الطبي وفحص النظر في عيادة معتمدة.','احجز موعداً في مدرسة القيادة عبر أبشر، وأحضر رخصتك الأجنبية مع ترجمتها إن لم تكن بالعربية أو الإنجليزية.','حسب دولتك، تخضع لتقييم قصير أو للدورة الكاملة، ثم الاختبار العملي.','ادفع رسوم الرخصة واستلمها، أو استخدم الرخصة الرقمية في التطبيق.']}},
+ {t:'Renting a home with Ejar',link:['ejar.sa','https://www.ejar.sa'],
+  s:['Residential leases must be registered on Ejar, the official platform.','The landlord or a licensed broker creates the contract.','You get a link by SMS and approve it in Ejar using your Absher login.','Pay rent through the methods on the contract and keep the receipts.'],
+  ar:{t:'استئجار سكن عبر منصة إيجار',s:['يجب تسجيل عقود الإيجار السكنية في منصة إيجار الرسمية.','ينشئ المؤجر أو الوسيط العقاري المرخّص العقد.','تصلك رسالة نصية برابط، فتوافق على العقد في إيجار بالدخول عبر حساب أبشر.','ادفع الإيجار بالطرق المذكورة في العقد واحتفظ بالإيصالات.']}},
+ {t:'Bringing your family on a visit visa',link:['visa.mofa.gov.sa','https://visa.mofa.gov.sa'],
+  s:['Check that your profession on the Iqama allows family visits.','Apply on the Ministry of Foreign Affairs e-visa site with the family members\' details.','Prepare attested documents, such as your marriage and birth certificates.','Pay the fee, then the family applies at the Saudi visa centre in their country.'],
+  ar:{t:'استقدام العائلة بتأشيرة زيارة',s:['تأكد أن مهنتك في الإقامة تسمح بالزيارة العائلية.','قدّم الطلب في منصة التأشيرات الإلكترونية لوزارة الخارجية مع بيانات أفراد العائلة.','جهّز المستندات المصدّقة مثل عقد الزواج وشهادات الميلاد.','ادفع الرسوم، ثم تراجع العائلة مركز التأشيرات السعودي في بلدها.']}},
+ {t:'Registering your national address',link:['splonline.com.sa','https://splonline.com.sa'],
+  s:['Create an account on Saudi Post (SPL) with your Iqama number.','Add your home location on the map, with the building and unit number.','Banks, telecom and many government services ask for it, so do it in your first week.'],
+  ar:{t:'تسجيل العنوان الوطني',s:['أنشئ حساباً في سُبل (البريد السعودي) برقم إقامتك.','حدّد موقع منزلك على الخريطة مع رقم المبنى والوحدة.','تطلبه البنوك وشركات الاتصالات وكثير من الجهات الحكومية، فسجّله في أسبوعك الأول.']}}];
+const events=[
+ {t:'Newcomers coffee morning',d:'2027-01-08',time:'10:00',city:'Riyadh',place:'Diriyah, Bujairi Terrace',going:46,ar:{t:'لقاء قهوة صباحي للقادمين الجدد',place:'الدرعية، مطل البجيري'}},
+ {t:'Sunset hike, Edge of the World',d:'2027-01-09',time:'14:00',city:'Riyadh',place:'Meet at Hittin car park',going:28,ar:{t:'مشي وقت الغروب في حافة العالم',place:'التجمع عند مواقف حطين'}},
+ {t:'Corniche 5K fun run',d:'2027-01-15',time:'07:00',city:'Jeddah',place:'North Corniche',going:83,ar:{t:'جري ممتع 5 كم على الكورنيش',place:'الكورنيش الشمالي'}},
+ {t:'Board games night',d:'2027-01-21',time:'19:30',city:'Khobar',place:'Corniche café',going:19,ar:{t:'أمسية ألعاب لوحية',place:'مقهى على الكورنيش'}},
+ {t:'Arabic for beginners, week 1',d:'2027-01-25',time:'18:00',city:'Jeddah',place:'Online',going:61,ar:{t:'العربية للمبتدئين، الأسبوع الأول',place:'عن بُعد'}}];
+const GOV=[
+ {k:'absher',n:'Absher',u:'https://www.absher.sa',d:'Residency, visas, fingerprints and most personal government services.',ar:{n:'أبشر',d:'الإقامة والتأشيرات والبصمة ومعظم الخدمات الحكومية الشخصية.'}},
+ {k:'muqeem',n:'Muqeem',u:'https://muqeem.sa',d:'Used by your employer to issue and renew your Iqama.',ar:{n:'مقيم',d:'يستخدمه صاحب العمل لإصدار الإقامة وتجديدها.'}},
+ {k:'qiwa',n:'Qiwa',u:'https://qiwa.sa',d:'Work permits and your documented employment contract.',ar:{n:'قوى',d:'رخص العمل وتوثيق عقد العمل.'}},
+ {k:'chi',n:'Council of Health Insurance',u:'https://chi.gov.sa',d:'Check that your health insurance is active and valid.',ar:{n:'مجلس الضمان الصحي',d:'تحقق من أن تأمينك الصحي فعّال وساري.'}},
+ {k:'spl',n:'SPL National Address',u:'https://splonline.com.sa',d:'Register the address banks and government services ask for.',ar:{n:'العنوان الوطني (سُبل)',d:'سجّل العنوان الذي تطلبه البنوك والجهات الحكومية.'}},
+ {k:'ejar',n:'Ejar',u:'https://www.ejar.sa',d:'Official registration of residential rental contracts.',ar:{n:'إيجار',d:'التسجيل الرسمي لعقود الإيجار السكنية.'}},
+ {k:'mofa',n:'MOFA e-visa',u:'https://visa.mofa.gov.sa',d:'Family visit visa applications.',ar:{n:'التأشيرات الإلكترونية لوزارة الخارجية',d:'طلبات تأشيرة الزيارة العائلية.'}}];
+const ARRCATS=['All','Relocation','Medical centres','Insurance','PRO services','Translation & attestation','Legal & visas','Real estate'];
+const ARR=[
+ {id:'reloc',ph:'w1',gov:[],cats:['Relocation'],t:'Relocation help (optional)',d:'A relocation firm can handle most of these steps for you, from airport pick-up to housing and school places.',ar:{t:'خدمات الانتقال (اختياري)',d:'يمكن لشركة انتقال أن تتولى معظم هذه الخطوات عنك، من الاستقبال في المطار إلى السكن ومقاعد المدارس.'}},
+ {id:'bio',ph:'w1',gov:['absher'],cats:[],t:'Register your fingerprints',d:'Fingerprints and a photo are taken at the airport on entry or at a Jawazat office. The Iqama cannot be issued without them.',ar:{t:'تسجيل البصمة',d:'تُؤخذ البصمة والصورة في المطار عند الدخول أو في مكتب الجوازات، ولا تصدر الإقامة بدونها.'}},
+ {id:'med',ph:'w1',gov:[],cats:['Medical centres'],t:'Medical check',d:'Some employers ask for a medical exam at an approved centre in Saudi Arabia before the Iqama is issued.',ar:{t:'الفحص الطبي',d:'تطلب بعض الجهات فحصاً طبياً في مركز معتمد داخل المملكة قبل إصدار الإقامة.'}},
+ {id:'ins',ph:'w1',gov:['chi'],cats:['Insurance'],t:'Health insurance',d:'Your employer must provide health insurance, and it must be active before the Iqama is issued.',ar:{t:'التأمين الصحي',d:'يجب أن يوفر صاحب العمل تأميناً صحياً، ويجب أن يكون فعّالاً قبل إصدار الإقامة.'}},
+ {id:'sim',ph:'w1',gov:[],cats:[],t:'Local SIM card',d:'Buy a SIM with your passport now and move it to your Iqama once issued. You need a Saudi number for Absher codes.',ar:{t:'شريحة جوال محلية',d:'اشترِ شريحة بجوازك الآن وانقلها على إقامتك بعد صدورها، فأنت تحتاج رقماً سعودياً لرموز أبشر.'}},
+ {id:'iqama',ph:'m1',gov:['qiwa','muqeem'],cats:['PRO services'],t:'Work contract and Iqama',d:'Your employer documents your contract on Qiwa and issues your Iqama through Muqeem. Small firms often use a PRO agent.',ar:{t:'عقد العمل والإقامة',d:'يوثّق صاحب العمل عقدك في قوى ويصدر إقامتك عبر مقيم، وكثير من المنشآت الصغيرة تستعين بمعقّب.'}},
+ {id:'absher',ph:'m1',gov:['absher'],cats:[],t:'Absher account',d:'Register on Absher with your Iqama number and Saudi mobile. You will use it for almost every government service.',ar:{t:'حساب أبشر',d:'سجّل في أبشر برقم إقامتك وجوالك السعودي، وستحتاجه في معظم الخدمات الحكومية.'}},
+ {id:'bank',ph:'m1',gov:[],cats:[],t:'Bank account',d:'Open an account with your Iqama so your salary can be paid. Many banks now do this in their app.',ar:{t:'الحساب البنكي',d:'افتح حساباً بإقامتك ليُودع فيه راتبك، وكثير من البنوك تتيح ذلك عبر تطبيقها.'}},
+ {id:'addr',ph:'m1',gov:['spl'],cats:[],t:'National address',d:'Register your home address with Saudi Post. Banks and telecom companies ask for it.',ar:{t:'العنوان الوطني',d:'سجّل عنوان سكنك لدى البريد السعودي، فالبنوك وشركات الاتصالات تطلبه.'}},
+ {id:'lease',ph:'d90',gov:['ejar'],cats:['Real estate'],t:'Rental contract',d:'Make sure your lease is registered on Ejar. A licensed broker can set it up.',ar:{t:'عقد الإيجار',d:'تأكد من تسجيل عقد إيجارك في منصة إيجار، ويمكن لوسيط مرخّص إعداده.'}},
+ {id:'attest',ph:'d90',gov:[],cats:['Translation & attestation'],t:'Translate and attest documents',d:'Degree, marriage and birth certificates usually need attestation and a certified Arabic translation, for work or family visas.',ar:{t:'ترجمة المستندات وتصديقها',d:'شهادات التخرج والزواج والميلاد تحتاج عادةً إلى تصديق وترجمة عربية معتمدة لأغراض العمل أو تأشيرات العائلة.'}},
+ {id:'family',ph:'d90',gov:['mofa'],cats:['Legal & visas'],t:'Family visa',d:'If your profession allows it, apply for your family\'s visit or residence visa.',ar:{t:'تأشيرة العائلة',d:'إن كانت مهنتك تسمح بذلك، قدّم على تأشيرة زيارة أو إقامة لعائلتك.'}},
+ {id:'drive',ph:'d90',gov:['absher'],cats:[],t:'Driving licence',d:'Convert your licence or get a Saudi one through Absher and a driving school. The Guides section has the steps.',ar:{t:'رخصة القيادة',d:'حوّل رخصتك أو احصل على رخصة سعودية عبر أبشر ومدرسة القيادة، والخطوات في قسم الأدلة.'}}];
+// Kingdom outline as [longitude, latitude] points, simplified from the real border
+const KSA=[[34.95,29.36],[36.07,29.19],[36.75,29.86],[37.98,30.5],[37.0,31.5],[39.0,32.0],[39.2,32.15],[40.4,31.9],[42.0,31.1],[44.7,29.2],[46.55,29.1],[47.46,29.0],[47.7,28.53],[48.42,28.55],
+ [48.8,27.7],[49.3,27.1],[50.1,26.7],[50.2,26.2],[50.0,25.9],[50.1,25.5],[50.8,24.75],[51.0,24.6],[51.6,24.25],[52.0,23.0],[55.2,22.7],[55.67,22.0],[55.0,20.0],[52.0,19.0],
+ [49.1,18.6],[48.2,18.2],[47.0,17.0],[46.4,17.2],[45.2,17.4],[44.0,17.4],[43.4,17.5],[43.1,16.7],[42.8,16.4],[42.5,17.0],[41.8,17.9],[41.2,19.0],[40.7,19.8],[39.8,20.9],
+ [39.15,21.5],[38.9,22.4],[38.5,23.6],[37.6,24.3],[37.1,25.0],[36.5,25.9],[36.0,26.8],[35.3,27.9],[34.6,28.1],[34.8,28.6]];
+const LIVE=[{c:'Riyadh',x:46.72,y:24.71,a:'start'},{c:'Jeddah',x:39.17,y:21.54,a:'end'},{c:'Khobar',x:50.21,y:26.28,a:'end'}];
+const SOON=[{c:'Makkah',x:39.83,y:21.42,a:'start'},{c:'Madinah',x:39.61,y:24.47,a:'start'},{c:'Tabuk',x:36.57,y:28.38,a:'start'},{c:'Abha',x:42.5,y:18.22,a:'start'},{c:'AlUla',x:37.92,y:26.62,a:'start'},{c:'Hail',x:41.69,y:27.52,a:'start'},{c:'Jazan',x:42.55,y:16.89,a:'end'}];
+const pj=([lon,lat])=>[((lon-34.3)*0.91*40+12).toFixed(1),((32.6-lat)*40+12).toFixed(1)];
+function drawMap(){
+ const svg=$('#ksaSvg');if(!svg)return;
+ svg.innerHTML=`<path class="land" d="M${KSA.map(p=>pj(p).join(' ')).join('L')}Z"/>`+[...LIVE,...SOON].map(o=>{const [x,y]=pj([o.x,o.y]);
+  return `<circle class="dot" cx="${x}" cy="${y}" r="${LIVE.includes(o)?9:6}"/>`}).join('');
+}
+const JCATS=['All','Engineering','Healthcare','Education','Finance','Hospitality'];
+const jobs=[
+ {t:'Senior Civil Engineer',co:'Sample Giga-Project Contractor',c:'Engineering',city:'Riyadh',sal:'SAR 28k–35k / month',ago:'1d',ar:{t:'مهندس مدني أول',co:'مقاول مشاريع كبرى (مثال)',sal:'28–35 ألف ريال شهرياً'}},
+ {t:'Registered Nurse, ICU',co:'Sample Specialist Hospital',c:'Healthcare',city:'Jeddah',sal:'SAR 14k–18k / month',ago:'2d',ar:{t:'ممرض/ة مسجّل، العناية المركزة',co:'مستشفى تخصصي (مثال)',sal:'14–18 ألف ريال شهرياً'}},
+ {t:'Primary Teacher, British curriculum',co:'Sample International School',c:'Education',city:'Khobar',sal:'SAR 16k / month + housing',ago:'3d',ar:{t:'معلم/ة ابتدائي، منهج بريطاني',co:'مدرسة عالمية (مثال)',sal:'16 ألف ريال شهرياً + سكن'}},
+ {t:'Financial Analyst',co:'Sample Investment Firm',c:'Finance',city:'Riyadh',sal:'SAR 20k–26k / month',ago:'4d',ar:{t:'محلل مالي',co:'شركة استثمار (مثال)',sal:'20–26 ألف ريال شهرياً'}},
+ {t:'Hotel Front Office Manager',co:'Sample Resort, Red Sea',c:'Hospitality',city:'Jeddah',sal:'SAR 15k / month + housing',ago:'5d',ar:{t:'مدير مكتب الاستقبال في فندق',co:'منتجع على البحر الأحمر (مثال)',sal:'15 ألف ريال شهرياً + سكن'}}];
+
+const AD={
+ Cars:['#2563eb','<path d="M5 16l1.6-4.6A2 2 0 0 1 8.5 10h7a2 2 0 0 1 1.9 1.4L19 16"/><rect x="3" y="16" width="18" height="3.5" rx="1.5"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/>'],
+ Furniture:['#ea580c','<path d="M4 12V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M3 12h18v5H3z"/><path d="M5 17v2M19 17v2"/>'],
+ Electronics:['#7c3aed','<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18l-1.5-4h-15z"/>'],
+ Property:['#0a7a52','<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'],
+ Kids:['#e11d48','<path d="M4 6h9v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M13 9l5-5M13 13h4"/><circle cx="7" cy="20" r="1.5"/><circle cx="15" cy="20" r="1.5"/>']};
+const SVC={Relocation:'#0891b2','Medical centres':'#e11d48',Insurance:'#16a34a','PRO services':'#b45309','Translation & attestation':'#7c3aed',Movers:'#ea580c','Real estate':'#0a7a52',Clinics:'#e11d48',Schools:'#7c3aed','Car services':'#2563eb','Legal & visas':'#b45309'};
+
+const state={acat:'All',arrDone:store.get('arr',{}),fcat:'All',mcat:'All',pcat:'All',vcat:'All',dcat:'All',ncat:'All',story:null,scat:'All',jcat:'All',city:store.get('city','All cities'),open:{},voted:store.get('voted',{}),rsvp:store.get('rsvp',{}),lastQ:''};
+$('#city').value=state.city;
+const inCity=x=>state.city==='All cities'||x.city===state.city;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+const chips=(id,list,key)=>{$(id).innerHTML=list.map(c=>`<button class="chip ${state[key]===c?'on':''}" data-k="${key}" data-v="${esc(c)}">${esc(C(c))}</button>`).join('')};
+const stars=r=>'★★★★★'.slice(0,Math.round(r))+'☆☆☆☆☆'.slice(0,5-Math.round(r));
+const fmt=n=>Number(n).toLocaleString('en-US');
+
+function threadHTML(x,full){
+ const v=!!state.voted[x.id],open=full&&state.open[x.id],n=x.ans.length;
+ return `<article class="card thread ${open?'open':''}">
+  <div class="vbox"><button class="vote" data-vote="${x.id}" aria-pressed="${v}" aria-label="${T().upvote}">${ico('up')}</button><span>${x.votes+(v?1:0)}</span></div>
+  <div>
+   <div class="row" style="justify-content:start;margin-bottom:8px"><span class="tag">${esc(C(x.c))}</span><span class="meta">${esc(CITY(x.city))} · ${esc(who(L(x,'by')))} · ${esc(ago(x.ago))}</span></div>
+   <h3>${esc(L(x,'t'))}</h3>
+   ${x.body?`<p class="meta" style="margin:4px 0 6px">${esc(L(x,'body'))}</p>`:''}
+   <button class="tlink" data-toggle="${x.id}">${ico('reply')}${n} ${n===1?T().ans1:T().ansN}</button>
+   ${full?`<div class="ans">${x.ans.map(a=>`<p><b>${esc(who(L(a,'by')))}</b> <span class="meta">▲ ${a.v}</span><br>${esc(L(a,'t'))}</p>`).join('')||`<p class="meta">${T().noAns}</p>`}
+    <form class="reply" data-id="${x.id}"><input id="rep-${x.id}" placeholder="${T().writeAns}" aria-label="${T().writeAns}" maxlength="600"><button>${T().reply}</button></form></div>`:''}
+  </div>
+ </article>`}
+function adHTML(a){
+ const [c,p]=AD[a.c]||['#0a7a52',P.market];
+ const unit=a.unit?(lang==='ar'?UNIT[a.unit]||a.unit:a.unit):'';
+ return `<article class="card"><div class="thumb" style="--c:${c}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${p}</svg></div>
+  <div class="row" style="justify-content:start;margin-bottom:8px"><span class="tag">${esc(C(a.c))}</span>${a.feat?`<span class="tag feat">${T().featured}</span>`:''}</div>
+  <h3>${esc(L(a,'t'))}</h3><div class="price">${T().price(fmt(a.p))} <span class="meta" style="font-weight:500">${esc(unit)}</span></div>
+  <div class="meta">${esc(CITY(a.city))} · ${esc(ago(a.ago))}</div></article>`}
+function evHTML(e){
+ const dt=new Date(e.d+'T12:00:00'),loc=lang==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB';
+ const mo=dt.toLocaleDateString(loc,{month:'short'}),wd=dt.toLocaleDateString(loc,{weekday:'short'}),on=state.rsvp[e.t];
+ return `<article class="card ev"><div class="date">${esc(mo)}<b>${dt.getDate()}</b>${esc(wd)}</div><div class="body">
+  <h3>${esc(L(e,'t'))}</h3><div class="meta">${esc(e.time)} · ${esc(L(e,'place'))} · ${esc(CITY(e.city))}</div>
+  <div class="row" style="margin-top:10px"><span class="meta">${T().going(e.going+(on?1:0))}</span><button class="${on?'ghost':'brand'}" data-rsvp="${esc(e.t)}">${on?T().joined:T().join}</button></div></div></article>`}
+function servHTML(s){
+ const c=SVC[s.c]||'#0a7a52',n=L(s,'n');
+ return `<article class="card"><div style="display:flex;gap:14px;align-items:center;margin-bottom:12px"><div class="avatar" style="--c:${c}">${esc(n[0])}</div><div><h3 style="margin:0">${esc(n)}</h3><div class="meta"><span class="stars" aria-label="${s.r} ${T().outOf}">${stars(s.r)}</span> ${s.r} · ${s.rev} ${T().reviews}</div></div></div>
+  <div class="row" style="justify-content:start;margin-bottom:10px"><span class="tag">${esc(C(s.c))}</span>${s.ver?`<span class="tag ver">${T().verified}</span>`:''}${s.feat?`<span class="tag feat">${T().featured}</span>`:''}<span class="meta">${esc(CITY(s.city))}</span></div>
+  <p style="margin:0 0 16px;color:var(--mute)">${esc(L(s,'d'))}</p><button class="ghost" style="width:100%" data-quote="${esc(n)}">${T().quote}</button></article>`}
+function jobHTML(j){
+ const co=L(j,'co');
+ return `<article class="card" style="display:flex;gap:16px;align-items:center"><div class="avatar" style="--c:${COL.jobs}">${esc(co.replace('Sample ','')[0])}</div>
+  <div style="flex:1"><div class="row"><h3 style="margin:0">${esc(L(j,'t'))}</h3><span class="tag">${esc(C(j.c))}</span></div>
+  <div class="meta">${esc(co)} · ${esc(CITY(j.city))} · ${esc(ago(j.ago))}</div><div style="font-weight:700;margin-top:4px;color:var(--brand)">${esc(L(j,'sal'))}</div></div></article>`}
+
+const pic=(i,c)=>`<div class="pic" style="--c:${c}">${ico(i)}</div>`;
+const NCOL={Living:'#a9552e',Education:'#2563eb',Safety:'#1f5a3d',Business:'#7c3aed'};
+const shortDate=d=>new Date(d+'T12:00:00').toLocaleDateString(lang==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'short'});
+const EVI=['cup','dune','events','forum','school'];
+function evCard(e){return `<a class="card ec" href="#events">${pic(EVI[events.indexOf(e)%5],['#a9552e','#8e2a2a','#0891b2','#7c3aed','#1f5a3d'][events.indexOf(e)%5])}<div class="b"><span class="tag">${esc(shortDate(e.d))} · ${esc(e.time)}</span><h3 style="margin-top:8px">${esc(L(e,'t'))}</h3><div class="meta">${esc(L(e,'place'))} · ${esc(CITY(e.city))}</div></div></a>`}
+function dealHTML(d){return `<article class="card deal"><span class="tag" style="align-self:start">${esc(C(d.c))}</span><div class="off" style="margin-top:12px"><bdi>${d.off}</bdi></div><h3>${esc(L(d,'t'))}</h3><p class="meta" style="margin:0 0 14px">${esc(L(d,'co'))} · ${esc(CITY(d.city))}<br>${T().until(esc(shortDate(d.d)))}</p><div class="row"><button class="ghost" style="width:100%" data-code="${esc(d.code)}">${T().code}</button></div></article>`}
+const storyA=(x,cls,inner)=>`<a class="${cls}" href="#news" data-story="${news.indexOf(x)}">${inner}</a>`;
+function newsHTML(x){const i=news.indexOf(x);return `<details class="guide" id="st-${i}" ${state.story===i?'open':''}><summary><span><span class="tag" style="margin-bottom:6px">${esc(C(x.c))}</span><br>${esc(L(x,'t'))}</span></summary><p style="margin:0 0 8px;max-width:68ch">${esc(L(x,'b'))}</p><p class="note" style="margin:0 0 16px">${T().min(x.m)}</p></details>`}
+// next prayer, worked out from the sun's position (Umm al-Qura angles), Saudi time
+function prayers(D,lat,lon,ram){
+ const r=Math.PI/180,sin=a=>Math.sin(a*r),cos=a=>Math.cos(a*r),g=357.529+.98560028*D,q=280.459+.98564736*D,l=q+1.915*sin(g)+.02*sin(2*g),e=23.439;
+ const dec=Math.asin(sin(e)*sin(l))/r,ra=Math.atan2(cos(e)*sin(l),cos(l))/r;let eq=((q-ra)%360+540)%360-180;eq/=15;
+ const noon=15-lon/15-eq,h=a=>Math.acos((-sin(a)-sin(lat)*sin(dec))/(cos(lat)*cos(dec)))/r/15;
+ const asr=-Math.atan(1/(1+Math.tan(Math.abs(lat-dec)*r)))/r,mag=noon+h(.833);
+ return [noon-h(18.5),noon,noon+h(asr),mag,mag+(ram?2:1.5)];
+}
+function strip(){
+ const now=new Date(),k=new Date(now.getTime()+108e5),loc=lang==='ar'?'ar-SA':'en-GB',tz={timeZone:'Asia/Riyadh'};
+ $('#dGreg').textContent=now.toLocaleDateString(loc+'-u-ca-gregory-nu-latn',{...tz,weekday:'long',day:'numeric',month:'long'});
+ $('#dHij').textContent=now.toLocaleDateString(loc+'-u-ca-islamic-umalqura-nu-latn',{...tz,day:'numeric',month:'long',year:'numeric'});
+ const ram=now.toLocaleDateString('en-u-ca-islamic-umalqura-nu-latn',{...tz,month:'numeric'}).replace(/\D/g,'')==='9';
+ const c=LIVE.find(x=>x.c===state.city)||LIVE[0],D=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate())/864e5-10957.5,h=k.getUTCHours()+k.getUTCMinutes()/60;
+ const a=prayers(D+.5,c.y,c.x,ram);let i=a.findIndex(t=>t>h),t=a[i];if(i<0){i=0;t=prayers(D+1.5,c.y,c.x,ram)[0]}
+ const m=Math.round(t*60);$('#prN').textContent=T().next+': '+T().pr[i];
+ $('#prT').textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+' · '+CITY(c.c);
+}
+const MORE5=[['Real estate','properties'],['Schools','school'],['Car services','vehicles'],['Movers','truck'],['PRO services','arrival']];
+let sl=0,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function promo(i){
+ const S=[...document.querySelectorAll('.slide')];sl=(i+S.length)%S.length;
+ S.forEach((x,j)=>x.classList.toggle('on',j===sl));
+ const d=$('#pdots');d.style.setProperty('--dc',S[sl].style.getPropertyValue('--dc')||'#fff');
+ if(d.children.length!==S.length+1)d.innerHTML=S.map((_,j)=>`<button data-slide="${j}"><i></i></button>`).join('')+'<button data-play></button>';
+ S.forEach((_,j)=>{const b=d.children[j];b.setAttribute('aria-label',T().slide(j+1));b.setAttribute('aria-current',j===sl)});
+ const pb=d.lastElementChild;pb.innerHTML=ico(playing?'pause':'play');pb.setAttribute('aria-label',playing?T().pause:T().play);
+}
+setInterval(()=>{if(playing&&!document.hidden&&current()==='home'&&!$('#promo').matches(':hover,:focus-within'))promo(sl+1)},6000);
+setInterval(()=>strip(),60000);
+
+function render(){
+ const fT=threads.filter(inCity),fA=ads.filter(inCity),fS=services.filter(inCity),fE=events.filter(inCity),fJ=jobs.filter(inCity);
+ $('#tiles').innerHTML=TILES.map(k=>`<a class="tile" href="#${k}" style="--c:${COL[k]}"><span class="ic">${ico(k)}</span><span><b>${T().nav[k]}</b><br><span class="meta">${T().blurb[k]}</span></span></a>`).join('');
+ const nl=news[0];
+ $('#h-lead').innerHTML=storyA(nl,'lead',pic(nl.i,NCOL[nl.c])+`<div class="b"><span class="tag">${esc(C(nl.c))}</span><h3>${esc(L(nl,'t'))}</h3><span class="meta">${T().min(nl.m)}</span></div>`);
+ $('#h-news').innerHTML=news.slice(1,4).map(x=>storyA(x,'nc',pic(x.i,NCOL[x.c])+`<div><span class="tag">${esc(C(x.c))}</span><h3>${esc(L(x,'t'))}</h3></div>`)).join('');
+ $('#h-topics').innerHTML=NCATS.slice(1).map(c=>`<div><h3>${esc(C(c))}</h3>${news.filter(x=>x.c===c).map(x=>storyA(x,'',esc(L(x,'t')))).join('')}</div>`).join('');
+ const todo=ARR.filter(s=>!state.arrDone[s.id]),dn=ARR.length-todo.length;
+ $('#h-arrN').textContent=dn+' '+T().arrOf(ARR.length);$('#h-arrBar').style.width=dn/ARR.length*100+'%';
+ $('#h-arr').innerHTML=todo.slice(0,4).map(s=>`<li>${ico('todo')}${esc(L(s,'t'))}</li>`).join('');
+ $('#more5').innerHTML=MORE5.map(([c,i])=>`<button data-serv="${c}">${ico(i)}${esc(C(c))}</button>`).join('');
+ const o=lang==='ar'?'en':'ar',ol=SECTIONS.slice(0,7);
+ $('#otherH').textContent=$('#footLH').textContent=T().otherH;$('#otherH').lang=$('#footLH').lang=o;
+ $('#otherL').innerHTML=ol.map(k=>`<button class="ghost" lang="${o}" data-other="${k}">${D[o].nav[k]}</button>`).join('');
+ $('#footL').innerHTML=ol.map(k=>`<a href="#${k}" lang="${o}" data-other="${k}">${D[o].nav[k]}</a>`).join('');
+ const fl=l=>l.map(k=>`<a href="#${k}">${T().nav[k]}</a>`).join('');
+ $('#footA').innerHTML=fl(SECTIONS);$('#footB').innerHTML=fl(EXTRA);
+ $('#h-forum').innerHTML=[...fT].sort((a,b)=>b.votes-a.votes).slice(0,3).map(x=>threadHTML(x,false)).join('')||`<div class="empty">${T().noQCity}</div>`;
+ $('#h-events').innerHTML=fE.slice(0,4).map(evCard).join('')||`<div class="empty">${T().noEvCity}</div>`;
+ $('#h-market').innerHTML=fA.slice(0,6).map(adHTML).join('')||`<div class="empty">${T().noAdCity}</div>`;
+ strip();promo(sl);
+ chips('#pcat',PCATS,'pcat');chips('#vcat',VCATS,'vcat');chips('#dcat',DCATS,'dcat');chips('#ncat',NCATS,'ncat');
+ chips('#fcat',FCATS,'fcat');chips('#mcat',MCATS,'mcat');chips('#scat',SCATS,'scat');chips('#jcat',JCATS,'jcat');
+ const by=(l,k,f)=>l.filter(x=>state[k]==='All'||x[f]===state[k]);
+ $('#forumList').innerHTML=by(fT,'fcat','c').map(x=>threadHTML(x,true)).join('')||`<div class="empty">${T().noQ}</div>`;
+ const adl=(v,key,f)=>{$('#'+v+'List').innerHTML=by(fA.filter(a=>adView(a)===v),key,f).sort((a,b)=>(b.feat|0)-(a.feat|0)).map(adHTML).join('')||`<div class="empty">${T().noAds}</div>`};
+ adl('properties','pcat','k');adl('vehicles','vcat','k');adl('market','mcat','c');
+ $('#dealsList').innerHTML=by(deals.filter(inCity),'dcat','c').map(dealHTML).join('')||`<div class="empty">${T().noAds}</div>`;
+ $('#newsList').innerHTML=by(news,'ncat','c').map(newsHTML).join('');
+ $('#servList').innerHTML=by(fS,'scat','c').sort((a,b)=>(b.feat|0)-(a.feat|0)).map(servHTML).join('')||`<div class="empty">${T().noServ}</div>`;
+ $('#guideList').innerHTML=guides.map((g,i)=>`<details class="guide" ${i===0?'open':''}><summary>${esc(L(g,'t'))}</summary><ol class="steps">${L(g,'s').map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="note" style="margin:0 0 16px">${T().src} <a href="${g.link[1]}" target="_blank" rel="noopener">${g.link[0]}</a></p></details>`).join('');
+ $('#eventList').innerHTML=fE.map(evHTML).join('')||`<div class="empty">${T().noEvCity}</div>`;
+ $('#jobList').innerHTML=by(fJ,'jcat','c').map(jobHTML).join('')||`<div class="empty">${T().noJobs}</div>`;
+ renderArrival(fS);
+ drawMap();
+}
+function renderArrival(fS){
+ const done=state.arrDone,n=ARR.filter(s=>done[s.id]).length;
+ $('#arrN').textContent=n;$('#arrOf').textContent=T().arrOf(ARR.length);$('#arrBar').style.width=(n/ARR.length*100)+'%';
+ const govA=k=>{const G=GOV.find(x=>x.k===k);return `<a class="gov" href="${G.u}" target="_blank" rel="noopener">${esc(L(G,'n'))} ↗</a>`};
+ $('#arrSteps').innerHTML=['w1','m1','d90'].map(ph=>`<h3 class="phase">${T().ph[ph][0]}<span>${T().ph[ph][1]}</span></h3><div class="list">${ARR.filter(s=>s.ph===ph).map(s=>{const d=!!done[s.id];
+  return `<article class="card step ${d?'done':''}"><button class="tick" data-tick="${s.id}" aria-pressed="${d}" aria-label="${T().markDone}">${ico('check')}</button><div><h3>${esc(L(s,'t'))}</h3><p class="meta" style="margin:0">${esc(L(s,'d'))}</p>${s.gov.length||s.cats.length?`<div class="who">${s.gov.map(govA).join('')}${s.cats.map(c=>`<button class="findp" data-find="${esc(c)}">${T().findp}: ${esc(C(c))}</button>`).join('')}</div>`:''}</div></article>`}).join('')}</div>`).join('');
+ chips('#acat',ARRCATS,'acat');
+ const pv=fS.filter(s=>ARRCATS.includes(s.c)&&(state.acat==='All'||s.c===state.acat)).sort((a,b)=>(b.feat|0)-(a.feat|0));
+ $('#arrProv').innerHTML=pv.map(servHTML).join('')||`<div class="empty">${T().noServ}</div>`;
+ $('#govList').innerHTML=GOV.map(G=>`<a class="card" href="${G.u}" target="_blank" rel="noopener"><span class="gov">${esc(new URL(G.u).hostname.replace('www.',''))} ↗</span><h3 style="margin-top:10px">${esc(L(G,'n'))}</h3><p class="meta" style="margin:0">${esc(L(G,'d'))}</p></a>`).join('');
+}
+
+// searches both languages, so Arabic and English words both find results
+function search(q,stay){
+ state.lastQ=q;
+ const w=q.toLowerCase().trim();
+ const txt=x=>JSON.stringify(x).toLowerCase()+' '+(CAT_AR[x.c]||'')+' '+(AR[x.city]||'');
+ const hit=x=>txt(x).includes(w);
+ const out=[
+  ...ARR.filter(hit).map(x=>['arrival',L(x,'t')]),
+  ...threads.filter(hit).map(x=>['forum',L(x,'t')]),
+  ...ads.filter(hit).map(x=>[adView(x),L(x,'t')+' · '+T().price(fmt(x.p))]),
+  ...services.filter(hit).map(x=>['services',L(x,'n')]),
+  ...deals.filter(hit).map(x=>['deals',L(x,'t')+' · '+x.off]),
+  ...news.filter(hit).map(x=>['news',L(x,'t'),news.indexOf(x)]),
+  ...guides.filter(hit).map(x=>['guides',L(x,'t')]),
+  ...events.filter(hit).map(x=>['events',L(x,'t')]),
+  ...jobs.filter(hit).map(x=>['jobs',L(x,'t')])];
+ $('#sTitle').textContent=T().results(out.length,q);
+ $('#searchList').innerHTML=out.map(([v,t,st])=>`<a class="card" href="#${v}" ${st!=null?`data-story="${st}"`:''} style="display:flex;gap:14px;align-items:center"><span class="avatar" style="--c:${COL[v]}">${ico(v)}</span><span><span class="tag">${T().kind[v]}</span><h3 style="margin:6px 0 0">${esc(t)}</h3></span></a>`).join('')||`<div class="empty">${T().nothing}</div>`;
+ if(!stay)location.hash='search';
+}
+
+const current=()=>{const h=location.hash.slice(1)||'home';return document.getElementById('v-'+h)?h:'home'};
+function navs(){
+ const h=current();
+ $('#nav').innerHTML=SECTIONS.map(k=>`<a href="#${k}" class="${k===h?'on':''}">${T().nav[k]}</a>`).join('')+`<button type="button" id="navMore" data-more class="${EXTRA.includes(h)?'on':''}">${T().more}</button>`;
+ $('#tabbar').innerHTML=TABS.map(k=>`<a href="#${k}" class="${k===h?'on':''}">${ico(k)}${T().tab[k]}</a>`).join('')+`<button type="button" id="moreBtn" data-more class="${MOREM.includes(h)?'on':''}">${ico('more')}${T().more}</button>`;
+}
+function route(){
+ const h=current();
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+ navs();window.scrollTo(0,0);
+}
+function menus(){
+ $('#moreMenu').innerHTML=(innerWidth>=1240?EXTRA:MOREM).map(k=>`<a href="#${k}" style="--c:${COL[k]}" data-go><span class="tile" style="padding:0;box-shadow:none;background:none"><span class="ic">${ico(k)}</span></span><span>${T().nav[k]}<br><span class="meta" style="font-weight:400">${T().blurb[k]}</span></span></a>`).join('');
+ $('#postMenu').innerHTML=[['ad','market'],['ask','forum']].map(([a,k],i)=>{const [l,b]=T().postMenu[i];return `<a href="#${k}" data-post="${a}" style="--c:${COL[k]}"><span class="tile" style="padding:0;box-shadow:none;background:none"><span class="ic">${ico(k)}</span></span><span>${l}<br><span class="meta" style="font-weight:400">${b}</span></span></a>`}).join('');
+}
+function applyLang(){
+ const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=lang==='ar'?(AR[e.dataset.i]??e.dataset.en):e.dataset.en});
+ document.querySelectorAll('[data-ip]').forEach(e=>{e.dataset.enp??=e.placeholder;e.placeholder=lang==='ar'?AR[e.dataset.ip]:e.dataset.enp});
+ const b=$('#langBtn');b.textContent=T().lang;b.lang=T().langCode;
+ $('#askC').innerHTML=FCATS.slice(1).map(c=>`<option value="${esc(c)}">${esc(C(c))}</option>`).join('');
+ $('#adC').innerHTML=ADCATS.map(c=>`<option value="${esc(c)}">${esc(C(c))}</option>`).join('');
+ navs();menus();render();if(state.lastQ)search(state.lastQ,true);
+}
+
+const save=()=>{store.set('threads',threads);store.set('ads',ads);store.set('voted',state.voted);store.set('rsvp',state.rsvp)};
+
+document.addEventListener('click',e=>{
+ const st=e.target.closest('[data-story]');
+ if(st){state.story=+st.dataset.story;state.ncat='All';render();const go=()=>document.getElementById('st-'+state.story).scrollIntoView({block:'center'});setTimeout(go,60);return}
+ const ot=e.target.closest('[data-other]');
+ if(ot){e.preventDefault();lang=lang==='ar'?'en':'ar';store.set('lang',lang);location.hash=ot.dataset.other;applyLang();return}
+ const a=e.target.closest('[data-go],[data-post]');
+ if(a){a.closest('dialog').close();if(a.dataset.post){e.preventDefault();location.hash=a.getAttribute('href').slice(1);$(a.dataset.post==='ask'?'#askDlg':'#adDlg').showModal()}return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-more')){menus();$('#moreDlg').showModal();return}
+ if(b.dataset.slide){playing=false;promo(+b.dataset.slide);return}
+ if(b.hasAttribute('data-play')){playing=!playing;promo(sl);return}
+ if(b.dataset.soon){toast(T().soonT[b.dataset.soon]);return}
+ if(b.dataset.code){toast(T().codeT(b.dataset.code));return}
+ if(b.dataset.serv){state.scat=b.dataset.serv;render();location.hash='services';return}
+ if(b.dataset.newad){$('#adC').value=b.dataset.newad;$('#adDlg').showModal();return}
+ if(b.dataset.s){$('#q').value=b.textContent;search(b.dataset.s);return}
+ if(b.dataset.k){state[b.dataset.k]=b.dataset.v;render();return}
+ if(b.dataset.tick){const id=b.dataset.tick;state.arrDone[id]=!state.arrDone[id];store.set('arr',state.arrDone);render();return}
+ if(b.dataset.find){state.acat=b.dataset.find;render();$('#acat').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});return}
+ if(b.dataset.vote){const id=b.dataset.vote;state.voted[id]=!state.voted[id];save();render();return}
+ if(b.dataset.toggle){const id=b.dataset.toggle;if(!$('#v-forum').classList.contains('on')){state.open[id]=true;location.hash='forum';render();return}state.open[id]=!state.open[id];render();return}
+ if(b.dataset.rsvp){const k=b.dataset.rsvp;state.rsvp[k]=!state.rsvp[k];save();render();return}
+ if(b.dataset.quote){toast(T().quoteSent(b.dataset.quote));return}
+ if(b.hasAttribute('data-close')){b.closest('dialog').close();return}
+});
+$('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';store.set('lang',lang);applyLang()};
+$('#postBtn').onclick=()=>$('#postDlg').showModal();
+$('#askBtn').onclick=()=>$('#askDlg').showModal();
+$('#askForm').addEventListener('submit',e=>{e.preventDefault();
+ const city=state.city==='All cities'?'Riyadh':state.city;
+ threads.unshift({id:Date.now(),t:$('#askT').value.trim(),c:$('#askC').value,city,by:'You',ago:'just now',votes:0,body:$('#askB').value.trim(),ans:[]});
+ save();e.target.reset();$('#askDlg').close();state.fcat='All';render();toast(T().qPosted)});
+$('#adForm').addEventListener('submit',e=>{e.preventDefault();
+ ads.unshift({id:Date.now(),t:$('#adT').value.trim(),c:$('#adC').value,p:+$('#adP').value,city:$('#adCity').value,ago:'just now'});
+ save();e.target.reset();$('#adDlg').close();state.mcat=state.pcat=state.vcat='All';render();location.hash=adView(ads[0]);toast(T().adPub)});
+document.addEventListener('submit',e=>{
+ if(e.target.hasAttribute('data-nl')){e.preventDefault();e.target.reset();toast(T().nlOk);return}
+ if(!e.target.classList.contains('reply'))return;e.preventDefault();
+ const id=+e.target.dataset.id,t=e.target.querySelector('input').value.trim();if(!t)return;
+ threads.find(x=>x.id===id).ans.push({by:'You',v:0,t});state.open[id]=true;save();render();toast(T().ansPosted)});
+$('#sform').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();if(q)search(q)});
+$('#city').addEventListener('change',e=>{state.city=e.target.value;store.set('city',state.city);render()});
+addEventListener('hashchange',route);
+addEventListener('scroll',()=>$('#topBtn').classList.toggle('on',scrollY>700),{passive:true});
+$('#topBtn').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+addEventListener('claude:export',e=>e.detail.setRows('#marketList',ads.map(a=>({Title:L(a,'t'),Category:C(a.c),'Price SAR':a.p,City:CITY(a.city)}))));
+applyLang();route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
